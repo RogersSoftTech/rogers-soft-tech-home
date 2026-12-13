@@ -69,7 +69,7 @@ export class Home {
       cardLabel: 'PRODUCT',
       products: [
         {
-          name: 'Engineering Atlas 2.0',
+          name: 'Engineering Atlas',
           category: 'Engineering Education',
           status: 'Coming Soon',
           description:
