@@ -82,6 +82,16 @@ export class Home {
             alt: 'Engineering Atlas education badge',
           },
         },
+        {
+          name: 'My Money',
+          category: 'Personal Finance',
+          status: 'Coming Soon',
+          description:
+            'A clear, private view of your income, bills, and pay dates, planned month by month.',
+          technologies: 'TypeScript and C#',
+          url: 'https://my-money.rogers-soft-tech.com/',
+          callToAction: 'Explore My Money',
+        },
       ],
     },
     {
