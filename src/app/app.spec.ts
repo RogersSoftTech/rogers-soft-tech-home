@@ -74,7 +74,7 @@ describe('home page', () => {
     const links = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLAnchorElement>('.product-card'));
 
     expect(links.map((link) => [link.querySelector('h3')?.textContent, link.href])).toEqual([
-      ['Engineering Atlas 2.0', 'https://engineering-atlas.rogers-soft-tech.com/coming-soon'],
+      ['Engineering Atlas', 'https://engineering-atlas.rogers-soft-tech.com/coming-soon'],
       ['MassLottery', 'https://mass-lottery.rogers-soft-tech.com/'],
     ]);
   });
@@ -114,7 +114,7 @@ describe('home page', () => {
     const labs = page.querySelector<HTMLElement>('#labs')!;
 
     expect(products.querySelectorAll('.product-card').length).toBe(1);
-    expect(products.querySelector('h3')?.textContent?.trim()).toBe('Engineering Atlas 2.0');
+    expect(products.querySelector('h3')?.textContent?.trim()).toBe('Engineering Atlas');
     expect(products.querySelector('.product-status')?.textContent?.trim()).toBe('Coming Soon');
     expect(products.querySelector('.product-disclaimer')).toBeNull();
     expect(labs.querySelector('h2')?.textContent?.trim()).toBe('Rogers Soft Tech Labs');
