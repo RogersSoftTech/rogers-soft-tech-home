@@ -5,8 +5,8 @@
       <span>Rogers <strong>Soft Tech</strong></span>
     </a>
     <nav class="header-nav" aria-label="Main navigation">
-      <a pButton [text]="true" class="header-link" href="/#products-applications">Products &amp; Applications <span aria-hidden="true">&darr;</span></a>
-      <a pButton [text]="true" class="header-link" href="/#labs">Labs <span aria-hidden="true">&darr;</span></a>
+      <a class="button button-text header-link" href="/#products-applications">Products &amp; Applications <span aria-hidden="true">&darr;</span></a>
+      <a class="button button-text header-link" href="/#labs">Labs <span aria-hidden="true">&darr;</span></a>
       <label class="theme-control">
         <span>Theme</span>
         <select [value]="themePreference()" (change)="changeTheme($event)">
@@ -26,8 +26,8 @@
         <p class="hero-subtitle">Software Engineering &amp; Education</p>
         <p class="intro">Advance your engineering skills through practical education, reusable software solutions, and innovative applications built for real-world challenges.</p>
         <div class="hero-actions">
-          <a pButton class="hero-link" href="https://engineering-atlas.rogers-soft-tech.com/coming-soon">Explore Engineering Atlas <span aria-hidden="true">&rarr;</span></a>
-          <a pButton [text]="true" class="hero-link secondary-link" href="/#products-applications">Explore Products <span aria-hidden="true">&darr;</span></a>
+          <a class="button button-primary hero-link" href="https://engineering-atlas.rogers-soft-tech.com/coming-soon">Explore Engineering Atlas <span aria-hidden="true">&rarr;</span></a>
+          <a class="button button-text hero-link secondary-link" href="/#products-applications">Explore Products <span aria-hidden="true">&darr;</span></a>
         </div>
       </div>
       <img class="hero-art" src="/rogers-soft-tech-logo.png" alt="Rogers SoftTech circular logo" width="360" height="360">
@@ -46,7 +46,8 @@
           <div class="product-grid">
             @for (product of section.products; track product.url; let i = $index) {
               <a class="product-card" [href]="product.url">
-                <p-card>
+                <div class="card">
+                  <div class="card-body">
                   <div class="card-inner">
                     <div class="card-top">
                       <span class="product-number">0{{ i + 1 }} / {{ section.cardLabel }}</span>
@@ -71,7 +72,8 @@
                     }
                     <span class="product-cta">{{ product.callToAction }} <span aria-hidden="true">&rarr;</span></span>
                   </div>
-                </p-card>
+                  </div>
+                </div>
               </a>
             }
           </div>

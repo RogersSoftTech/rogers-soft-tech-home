@@ -63,14 +63,112 @@ body {
   }
 }
 
+/*
+ * Buttons and cards. These were PrimeNG's Button and Card with the shared Aura blue preset; the values below
+ * reproduce what that rendered (blue-600 / blue-400 primary, hover one step darker or lighter), so the page
+ * looks the same without the PrimeNG dependency or its license key.
+ */
+:root {
+  --button-primary: #2563eb;
+  --button-primary-hover: #1d4ed8;
+  --button-primary-active: #1e40af;
+  --button-primary-text: #ffffff;
+  --button-text-hover: #eff6ff;
+  --button-text-active: #dbeafe;
+}
+
+.app-dark {
+  --button-primary: #60a5fa;
+  --button-primary-hover: #93c5fd;
+  --button-primary-active: #bfdbfe;
+  --button-primary-text: #18181b;
+  --button-text-hover: rgb(96 165 250 / 4%);
+  --button-text-active: rgb(96 165 250 / 16%);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    outline-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.button:focus-visible {
+  outline: 1px solid var(--button-primary);
+  outline-offset: 2px;
+}
+
+.button-primary {
+  border-color: var(--button-primary);
+  background: var(--button-primary);
+  color: var(--button-primary-text);
+}
+
+.button-primary:hover {
+  border-color: var(--button-primary-hover);
+  background: var(--button-primary-hover);
+}
+
+.button-primary:active {
+  border-color: var(--button-primary-active);
+  background: var(--button-primary-active);
+}
+
+.button-text {
+  background: transparent;
+  color: var(--button-primary);
+}
+
+.button-text:hover {
+  background: var(--button-text-hover);
+}
+
+.button-text:active {
+  background: var(--button-text-active);
+}
+
 /* Product cards: brand surfaces with the logos' silver edge. */
-.product-card .p-card {
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  line-height: 1.5;
+  box-shadow:
+    0 1px 3px 0 rgb(0 0 0 / 10%),
+    0 1px 2px -1px rgb(0 0 0 / 10%);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+}
+
+.product-card .card {
   border: 1px solid var(--rst-silver-edge);
   background: var(--rst-surface);
   color: var(--rst-ink);
   transition: border-color 150ms ease;
 }
 
-.product-card:hover .p-card {
+.product-card:hover .card {
   border-color: var(--rst-card-hover-border);
 }
