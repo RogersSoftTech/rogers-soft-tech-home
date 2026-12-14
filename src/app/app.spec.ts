@@ -77,7 +77,7 @@ describe('home page', () => {
       ['Engineering Atlas', 'https://engineering-atlas.rogers-soft-tech.com/coming-soon'],
       ['My Money', 'https://my-money.rogers-soft-tech.com/'],
       ['MassLottery', 'https://mass-lottery.rogers-soft-tech.com/'],
-      ['Workstation Provisioning', 'https://github.com/RogersSoftTech/workstation-provisioning'],
+      ['Workstation Provisioning', undefined],
     ]);
   });
 
@@ -116,7 +116,7 @@ describe('home page', () => {
         description:
           'Repeatable, configuration-driven setup of Windows 11 engineering workstations: IDEs, SDKs, WSL, Docker services, and AI tools, with verification and restart recovery.',
         technologies: 'PowerShell and Docker',
-        callToAction: 'Explore Workstation Provisioning →',
+        callToAction: undefined,
       },
     ]);
   });
@@ -137,6 +137,9 @@ describe('home page', () => {
       'A space for experimentation, creative engineering, and recreational software projects.',
     );
     expect(labs.querySelectorAll('.product-card').length).toBe(2);
+    const unlinked = labs.querySelectorAll<HTMLElement>('.product-card')[1];
+    expect(unlinked.tagName).toBe('ARTICLE');
+    expect(unlinked.querySelector('a, .arrow, .product-cta')).toBeNull();
     expect(labs.querySelector('h3')?.textContent?.trim()).toBe('MassLottery');
     expect(labs.querySelector('.product-disclaimer')?.textContent?.trim()).toBe(
       'For entertainment purposes only. This application is not affiliated with the Massachusetts State Lottery and does not improve the odds of winning.',

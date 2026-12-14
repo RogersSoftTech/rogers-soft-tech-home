@@ -44,14 +44,16 @@
             <p>{{ section.description }}</p>
           </div>
           <div class="product-grid">
-            @for (product of section.products; track product.url; let i = $index) {
-              <a class="product-card" [href]="product.url">
+            @for (product of section.products; track product.name; let i = $index) {
+              <ng-template #cardBody>
                 <div class="card">
                   <div class="card-body">
                   <div class="card-inner">
                     <div class="card-top">
                       <span class="product-number">0{{ i + 1 }} / {{ section.cardLabel }}</span>
-                      <span class="arrow" aria-hidden="true">&nearr;</span>
+                      @if (product.url) {
+                        <span class="arrow" aria-hidden="true">&nearr;</span>
+                      }
                     </div>
                     <div class="card-main">
                       <div class="card-content">
@@ -70,11 +72,18 @@
                     @if (product.disclaimer; as disclaimer) {
                       <p class="product-disclaimer">{{ disclaimer }}</p>
                     }
-                    <span class="product-cta">{{ product.callToAction }} <span aria-hidden="true">&rarr;</span></span>
+                    @if (product.callToAction; as callToAction) {
+                      <span class="product-cta">{{ callToAction }} <span aria-hidden="true">&rarr;</span></span>
+                    }
                   </div>
                   </div>
                 </div>
-              </a>
+              </ng-template>
+              @if (product.url; as url) {
+                <a class="product-card" [href]="url"><ng-container [ngTemplateOutlet]="cardBody" /></a>
+              } @else {
+                <article class="product-card product-card-static"><ng-container [ngTemplateOutlet]="cardBody" /></article>
+              }
             }
           </div>
         </section>
