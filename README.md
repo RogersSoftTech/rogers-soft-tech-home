@@ -28,14 +28,12 @@ The Theme selector follows the device's light or dark setting by default.
 Choose Light or Dark to save an override in the browser, or select System to
 follow the device again.
 
-## PrimeNG license and theme
+## Styling
 
-The site uses PrimeNG's Aura theme with a blue primary palette. PrimeNG requires
-an appropriate PrimeUI license and a valid license key. The GitHub Actions
-deployment workflow reads the `PRIMENG_LICENSE` Actions secret and passes it to
-PrimeNG during the Angular build. Without a valid key, PrimeNG may display a
-license notice. Do not commit license keys to the repository. The key is included
-in the browser bundle and is therefore visible to site visitors.
+The page uses plain Angular and CSS, with colors and the theme logic from the shared
+`rogers-soft-tech-design` package (ADR-0007). It has no component library, so no
+license key is needed to build or deploy it. Buttons and product cards are styled in
+`src/styles.css`.
 
 ## Add a product
 
