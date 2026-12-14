@@ -113,6 +113,16 @@ export class Home {
             alt: 'Mass Lottery logo with lottery balls',
           },
         },
+        {
+          name: 'Workstation Provisioning',
+          category: 'Developer Tooling',
+          status: 'Release Candidate',
+          description:
+            'Repeatable, configuration-driven setup of Windows 11 engineering workstations: IDEs, SDKs, WSL, Docker services, and AI tools, with verification and restart recovery.',
+          technologies: 'PowerShell and Docker',
+          url: 'https://github.com/RogersSoftTech/workstation-provisioning',
+          callToAction: 'Explore Workstation Provisioning',
+        },
       ],
     },
   ];
