@@ -75,7 +75,9 @@ describe('home page', () => {
 
     expect(links.map((link) => [link.querySelector('h3')?.textContent, link.href])).toEqual([
       ['Engineering Atlas', 'https://engineering-atlas.rogers-soft-tech.com/coming-soon'],
+      ['My Money', 'https://my-money.rogers-soft-tech.com/'],
       ['MassLottery', 'https://mass-lottery.rogers-soft-tech.com/'],
+      ['Workstation Provisioning', undefined],
     ]);
   });
 
@@ -98,10 +100,23 @@ describe('home page', () => {
         callToAction: 'Explore Engineering Atlas →',
       },
       {
+        category: 'Personal Finance',
+        description: 'A clear, private view of your income, bills, and pay dates, planned month by month.',
+        technologies: 'TypeScript and C#',
+        callToAction: 'Explore My Money →',
+      },
+      {
         category: 'Recreational Application',
         description: 'An independent recreational application for Massachusetts Lottery random number generation.',
         technologies: 'Python and Flask',
         callToAction: 'Explore MassLottery →',
+      },
+      {
+        category: 'Developer Tooling',
+        description:
+          'Repeatable, configuration-driven setup of Windows 11 engineering workstations: IDEs, SDKs, WSL, Docker services, and AI tools, with verification and restart recovery.',
+        technologies: 'PowerShell and Docker',
+        callToAction: undefined,
       },
     ]);
   });
@@ -113,7 +128,7 @@ describe('home page', () => {
     const products = page.querySelector<HTMLElement>('#products-applications')!;
     const labs = page.querySelector<HTMLElement>('#labs')!;
 
-    expect(products.querySelectorAll('.product-card').length).toBe(1);
+    expect(products.querySelectorAll('.product-card').length).toBe(2);
     expect(products.querySelector('h3')?.textContent?.trim()).toBe('Engineering Atlas');
     expect(products.querySelector('.product-status')?.textContent?.trim()).toBe('Coming Soon');
     expect(products.querySelector('.product-disclaimer')).toBeNull();
@@ -121,7 +136,10 @@ describe('home page', () => {
     expect(labs.querySelector('.section-heading > p')?.textContent?.trim()).toBe(
       'A space for experimentation, creative engineering, and recreational software projects.',
     );
-    expect(labs.querySelectorAll('.product-card').length).toBe(1);
+    expect(labs.querySelectorAll('.product-card').length).toBe(2);
+    const unlinked = labs.querySelectorAll<HTMLElement>('.product-card')[1];
+    expect(unlinked.tagName).toBe('ARTICLE');
+    expect(unlinked.querySelector('a, .arrow, .product-cta')).toBeNull();
     expect(labs.querySelector('h3')?.textContent?.trim()).toBe('MassLottery');
     expect(labs.querySelector('.product-disclaimer')?.textContent?.trim()).toBe(
       'For entertainment purposes only. This application is not affiliated with the Massachusetts State Lottery and does not improve the odds of winning.',
@@ -138,7 +156,9 @@ describe('home page', () => {
       return [image?.getAttribute('src'), image?.alt];
     })).toEqual([
       ['/engineering-atlas-logo.png', 'Engineering Atlas education badge'],
+      [undefined, undefined],
       ['/mass-lottery-emblem.png', 'Mass Lottery logo with lottery balls'],
+      [undefined, undefined],
     ]);
   });
 

@@ -203,7 +203,7 @@ h2 {
   transition: transform 150ms ease;
 }
 
-.product-card:hover {
+a.product-card:hover {
   transform: translateY(-3px);
 }
 

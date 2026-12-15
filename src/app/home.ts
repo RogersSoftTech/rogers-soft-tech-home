@@ -1,4 +1,5 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   applyTheme,
   isThemePreference,
@@ -13,8 +14,9 @@ interface Product {
   category: string;
   description: string;
   technologies: string;
-  url: string;
-  callToAction: string;
+  /** Omit for a description-only card, such as a private project. */
+  url?: string;
+  callToAction?: string;
   status?: string;
   disclaimer?: string;
   image?: {
@@ -28,6 +30,7 @@ interface Product {
   selector: 'app-home',
   templateUrl: './home.html',
   styleUrl: './home.css',
+  imports: [NgTemplateOutlet],
 })
 export class Home {
   protected readonly themePreference = signal<ThemePreference>(readThemePreference());
@@ -112,6 +115,14 @@ export class Home {
             src: '/mass-lottery-emblem.png',
             alt: 'Mass Lottery logo with lottery balls',
           },
+        },
+        {
+          name: 'Workstation Provisioning',
+          category: 'Developer Tooling',
+          status: 'Release Candidate',
+          description:
+            'Repeatable, configuration-driven setup of Windows 11 engineering workstations: IDEs, SDKs, WSL, Docker services, and AI tools, with verification and restart recovery.',
+          technologies: 'PowerShell and Docker',
         },
       ],
     },
