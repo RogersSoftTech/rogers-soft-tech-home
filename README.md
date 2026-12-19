@@ -4,6 +4,9 @@ An Angular landing page for Rogers Soft Tech's software engineering education
 and applications. The home page is at `/home`; the root URL redirects there in
 the browser.
 
+The home page includes an About section describing the founder's professional
+experience, with links to LinkedIn and the Engineering Atlas preview.
+
 ## Run locally
 
 Install Node.js 22.22.3 or later in the Node 22 line, 24.15.0 or later in the

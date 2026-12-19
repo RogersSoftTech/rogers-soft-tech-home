@@ -7,6 +7,7 @@
     <nav class="header-nav" aria-label="Main navigation">
       <a class="button button-text header-link" href="/#products-applications">Products &amp; Applications <span aria-hidden="true">&darr;</span></a>
       <a class="button button-text header-link" href="/#labs">Labs <span aria-hidden="true">&darr;</span></a>
+      <a class="button button-text header-link" href="/#about">About <span aria-hidden="true">&darr;</span></a>
       <label class="theme-control">
         <span>Theme</span>
         <select [value]="themePreference()" (change)="changeTheme($event)">
@@ -89,6 +90,50 @@
         </section>
       }
     }
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-intro">
+        <img class="about-portrait" src="/github-profile.jpg" alt="Joseph W. Rogers" width="768" height="768">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> About the founder</p>
+          <h2 id="about-title">Joseph W. Rogers</h2>
+          <p class="about-role">Principal Software Engineer</p>
+          <p>I build shared services and cloud infrastructure in C#/.NET and Azure, with a focus on backend platforms, distributed systems, and AI-assisted software development.</p>
+          <a class="button button-primary" href="https://www.linkedin.com/in/joseph-w-rogers/">Connect on LinkedIn</a>
+        </div>
+      </div>
+      <ul class="about-highlights" aria-label="Career highlights">
+        <li><strong>~400</strong><span>engineers using shared services at Advisor360°</span></li>
+        <li><strong>1.6M+</strong><span>daily feature flag requests</span></li>
+        <li><strong>9+ years</strong><span>building and modernizing systems at KBR</span></li>
+      </ul>
+      <div class="about-content">
+        <section>
+          <h3>AI in my development workflow</h3>
+          <p>I use Claude, ChatGPT, and Augment Code in my daily development workflow to explore design trade-offs, learn unfamiliar APIs, investigate bugs, refactor code, and draft tests. I check suggestions against the existing codebase and verify changes through code review and testing. I also use AI in my independent work at Rogers Soft Tech, from refining requirements to implementing and testing features for Engineering Atlas.</p>
+        </section>
+        <section>
+          <h3>What I’ve built</h3>
+          <p>At Advisor360°, I built shared platform services used by approximately 400 engineers. I designed and built a feature flag platform handling 1.6M+ daily requests, a centralized SMTP relay with Kafka-based dispatch and Redis rate limiting, and reusable .NET libraries for structured logging and health checks.</p>
+          <p>Over nine years at KBR, I developed backend capabilities for the FAA’s Safety Assurance System and helped modernize a logistics platform for the UK Ministry of Defence using Clean Architecture.</p>
+          <p>I founded Rogers Soft Tech and built Engineering Atlas, a C# and Angular application for learning computer science, practicing system design, and preparing for technical interviews. The <a href="https://engineering-atlas.rogers-soft-tech.com/preview/lesson">Big O lesson</a> is available as a free preview.</p>
+        </section>
+        <section>
+          <h3>How I work</h3>
+          <p>I partner with Product Managers, Product Owners, business stakeholders and cross-functional engineering teams to translate business objectives into scalable technical solutions. My experience includes shaping product direction, defining scope, evaluating technical feasibility, prototyping new capabilities and guiding architectural decisions while remaining hands-on throughout development and delivery.</p>
+          <p>I write code, lead design reviews, and help teams weigh trade-offs around reliability, maintainability, and scale. At Advisor360° and KBR, I provided technical direction to teams of six to seven engineers, mentored engineers, and contributed to shared engineering standards.</p>
+        </section>
+        <section>
+          <h3>Technologies</h3>
+          <p>C#, .NET, ASP.NET Core, Python, TypeScript, Angular, Azure, Kafka, Redis, Docker, Kubernetes, SQL Server, Entity Framework Core, GitHub Actions, Application Insights, Dynatrace, and ELK Stack.</p>
+          <p>AI tools — Claude, ChatGPT, and Augment Code.</p>
+        </section>
+        <section>
+          <h3>Rogers Soft Tech</h3>
+          <p>Established December 2026<br>Founder: Joseph Rogers<br>Products: Educational Tools</p>
+        </section>
+      </div>
+    </section>
   </main>
 
   <footer>

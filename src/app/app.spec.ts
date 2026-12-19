@@ -196,4 +196,23 @@ describe('home page', () => {
     expect(badge?.getAttribute('src')).toBe('/rogers-soft-tech-logo.png');
     expect(badge?.alt).toBe('Rogers SoftTech circular logo');
   });
+
+  it('links to and displays the founder’s professional background', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/', Home);
+    const page = harness.routeNativeElement!;
+    const about = page.querySelector<HTMLElement>('#about')!;
+
+    expect(page.querySelector('.header-nav a[href="/#about"]')).not.toBeNull();
+    expect(about.querySelector('h2')?.textContent).toContain('Joseph W. Rogers');
+    expect(about.querySelector('img')?.getAttribute('src')).toBe('/github-profile.jpg');
+    expect(about.querySelector('img')?.getAttribute('alt')).toBe('Joseph W. Rogers');
+    expect(about.querySelector('a[href="https://www.linkedin.com/in/joseph-w-rogers/"]')).not.toBeNull();
+    expect(about.textContent).toContain('Principal Software Engineer');
+    expect(about.textContent).toContain('1.6M+ daily requests');
+    expect(about.textContent).toContain('UK Ministry of Defence');
+    expect(about.textContent).toContain('Application Insights');
+    expect(about.textContent).toContain('Established December 2026');
+    expect(about.querySelector('a[href="https://engineering-atlas.rogers-soft-tech.com/preview/lesson"]')?.textContent).toContain('Big O');
+  });
 });
