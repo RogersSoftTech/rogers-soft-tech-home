@@ -209,7 +209,10 @@ describe('home page', () => {
     expect(about.querySelector('img')?.getAttribute('alt')).toBe('Joseph W. Rogers');
     expect(about.querySelector('a[href="https://www.linkedin.com/in/joseph-w-rogers/"]')).not.toBeNull();
     expect(about.textContent).toContain('Principal Software Engineer');
-    expect(about.textContent).toContain('1.6M+ daily requests');
+    expect(about.querySelector('.about-highlights')?.textContent).toContain('~1.6M');
+    expect(about.textContent).toContain('I designed the Azure migration of our existing feature flag platform');
+    expect(about.textContent).toContain('about 1.6 million requests per day as measured in Dynatrace');
+    expect(about.textContent).toContain('I also refactored our existing C#/.NET SMTP relay');
     expect(about.textContent).toContain('UK Ministry of Defence');
     expect(about.textContent).toContain('Application Insights');
     expect(about.textContent).toContain('Established December 2026');
