@@ -17,7 +17,7 @@
     "@angular/forms": "^22.2.0",
     "@angular/platform-browser": "^22.2.0",
     "@angular/router": "^22.2.0",
-    "rogers-soft-tech-design": "github:RogersSoftTech/rogers-soft-tech-design#v1.0.0",
+    "rogers-soft-tech-design": "github:RogersSoftTech/rogers-soft-tech-design#84c8dd4eb555b3749d5ad3e120d6b744b67e1db6",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

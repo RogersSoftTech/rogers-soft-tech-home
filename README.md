@@ -56,7 +56,7 @@ Sans (text) are self-hosted in `public/fonts` under the SIL Open Font License.
 Buttons and shared rules are in `src/styles.css`. The Engineering Atlas section
 is navy in both themes, to match its logo.
 
-Images are WebP at about twice their displayed size. `rogers-soft-tech-share.png`
+Images are WebP at about twice their displayed size. `rogers-soft-tech-share-v2.png`
 (1200 x 630) is the picture shown when a link is shared; if its wording changes,
 give it a new file name so that LinkedIn and others fetch it again.
 
