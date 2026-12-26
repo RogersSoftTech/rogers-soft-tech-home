@@ -1,11 +1,10 @@
 # Rogers Soft Tech Home
 
-An Angular landing page for Rogers Soft Tech's software engineering education
-and applications. The home page is at `/home`; the root URL redirects there in
-the browser.
+The company website: the home page at `/`, the Privacy Policy at `/privacy` and
+the Terms of Use at `/terms`. `/home` still works and shows the home page.
 
-The home page includes an About section describing the founder's professional
-experience, with links to LinkedIn and the Engineering Atlas preview.
+It introduces Rogers Soft Tech, features Engineering Atlas, lists the other
+products, and describes the founder's professional experience.
 
 ## Run locally
 
@@ -18,36 +17,79 @@ npm start
 ```
 
 `npm ci` fetches the private `RogersSoftTech/rogers-soft-tech-design` package
-(shared colours, theme selector logic, PrimeNG preset and logos; ADR-0007 in
+(shared colors, theme selector logic and logos; ADR-0007 in
 engineering-atlas), so the machine needs Git access to RogersSoftTech. The
 deployment workflow reads it with the `DESIGN_REPO_TOKEN` Actions secret: a
 fine-grained personal access token with read-only Contents access to that one
 repository.
 
-Open `http://localhost:4200/home`. Run `npm test` for unit tests and `npm run
+Open `http://localhost:4200`. Run `npm test` for unit tests and `npm run
 build` for a production build.
 
 The Theme selector follows the device's light or dark setting by default.
 Choose Light or Dark to save an override in the browser, or select System to
 follow the device again.
 
+## How the site is built
+
+`npm run build` writes every page as a finished HTML file (Angular prerendering,
+`outputMode: static`), so search engines and link previews can read the text and
+tags without running JavaScript. Production serves only static files. To add a
+page, add a route with a `title` and `description` in `src/app/app.routes.ts`, a
+rewrite in `public/staticwebapp.config.json`, and an entry in
+`public/sitemap.xml`.
+
+| What | Where |
+|---|---|
+| Page text and layout | `src/app/home.html`, `home.css` |
+| Products other than Engineering Atlas | `src/app/products.ts` |
+| Hero drawing | `src/app/drawing-sheet.ts` |
+| Titles, descriptions, canonical links, sharing tags | `src/app/app.routes.ts`, `page-metadata.ts`, `src/index.html` |
+| Consent and analytics | `src/app/analytics.ts`, `consent-banner.ts` |
+| Links to Engineering Atlas, with campaign tags | `src/app/atlas-link.ts` |
+
 ## Styling
 
-The page uses plain Angular and CSS, with colors and the theme logic from the shared
-`rogers-soft-tech-design` package (ADR-0007). It has no component library, so no
-license key is needed to build or deploy it. Buttons and product cards are styled in
-`src/styles.css`.
+The page uses plain Angular and CSS, with colors and the theme logic from the
+shared `rogers-soft-tech-design` package (ADR-0007). Manrope (headings) and DM
+Sans (text) are self-hosted in `public/fonts` under the SIL Open Font License.
+Buttons and shared rules are in `src/styles.css`. The Engineering Atlas section
+is navy in both themes, to match its logo.
+
+Images are WebP at about twice their displayed size. `rogers-soft-tech-share.png`
+(1200 x 630) is the picture shown when a link is shared; if its wording changes,
+give it a new file name so that LinkedIn and others fetch it again.
 
 ## Add a product
 
-Add an entry to the appropriate section's `products` array in `productSections`
-in `src/app/home.ts`, including its name, category, description, technologies,
-public URL, and call to action. Use Labs for experimental or recreational
-applications; entries can also include a status or disclaimer. Products
-can be independent static sites or applications hosted on any origin; the
-homepage links to them rather than deploying or embedding them. An optional
-`image` can be provided to show an emblem on the card; place its asset in
-`public/` and use its root-relative path.
+Add an entry to `products` or `labs` in `src/app/products.ts`. Use Labs for
+experimental or recreational applications. Entries can include a status, a
+disclaimer and an image from `public/`. Leave out `url` for a private project.
+
+## Analytics and campaign links
+
+Google Analytics 4 (property `G-NZT8G791JR`, set in `src/app/analytics.ts`) loads
+only after a visitor accepts it. Before that, and after Decline, no Google script
+loads and no cookie is set. Advertising features are refused in code. The site
+used to load the same property through Google Tag Manager on every visit; that
+container is no longer used here.
+
+| Event | Parameters | When |
+|---|---|---|
+| `page_view` | set by Google | each page |
+| `cta_click` | `cta` (`engineering_atlas`, `products`, `free_lesson`), `location` (`header`, `hero`, `featured`) | a main button is used |
+| `product_click` | `product` (`my_money`, `mass_lottery`) | a product link is used |
+
+Tag links in posts and ads with `utm_source`, `utm_medium`, `utm_campaign`,
+`utm_content` and `utm_term`. Google Analytics reads them, and links from here to
+Engineering Atlas carry the same tags on. For example:
+
+```text
+https://rogers-soft-tech.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=engineering_gap&utm_content=performance_challenge
+```
+
+Never put personal information in a tag or an event. If you change what is
+collected, change `src/app/privacy-page.ts` in the same pull request.
 
 ## Deploy to Azure Static Web Apps
 
@@ -60,13 +102,14 @@ homepage links to them rather than deploying or embedding them. An optional
    GitHub as `AZURE_STATIC_WEB_APPS_API_TOKEN`. The workflow deploys pushes to
    `main`; update its branch filter if your default branch differs.
 3. Confirm the deployment works at the Azure-provided URL, including a direct
-   load and refresh of `/home`. The copied `staticwebapp.config.json` rewrites
-   `/home` and `/home/` to the Angular shell; it does not add a catch-all rule.
+   load and refresh of `/home`, `/privacy` and `/terms`. The copied
+   `staticwebapp.config.json` maps each of them to its HTML file and sets caching;
+   it does not add a catch-all rule.
 4. Configure `rogers-soft-tech.com` as a custom domain on the Static Web App,
    following Azure's domain validation and DNS instructions. Check any existing
    DNS and hosting first: changing the apex domain can affect an existing site.
    The project's subdomain links are separate from the apex domain and should be
-   retained in DNS. Verify `https://rogers-soft-tech.com/home` after DNS and TLS
+   retained in DNS. Verify `https://rogers-soft-tech.com/` after DNS and TLS
    provisioning complete.
 
 See [Azure Static Web Apps build configuration](https://learn.microsoft.com/en-us/azure/static-web-apps/build-configuration)
