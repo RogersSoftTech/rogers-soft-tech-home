@@ -2,18 +2,63 @@
 <html lang="en">
 
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KFNH29RD"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-  </script>
   <meta charset="utf-8">
-  <title>Rogers Soft Tech | Home</title>
+  <title>Rogers Soft Tech | Software Engineering &amp; Education</title>
   <base href="/">
+  <script>
+    // Applies the saved or system theme before the first paint (same rule as theme-preference.js).
+    try {
+      const theme = localStorage.getItem('theme-preference');
+      if (theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('app-dark');
+      }
+    } catch {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Software engineering education, reusable software solutions, and innovative applications from Rogers Soft Tech.">
+  <!-- PageMetadata adds the description, canonical link and per-page sharing tags to each pre-built page. -->
+  <meta property="og:site_name" content="Rogers Soft Tech">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://rogers-soft-tech.com/rogers-soft-tech-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rogers Soft Tech: Software Engineering &amp; Education.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/webp" sizes="96x96" href="/rogers-soft-tech-mark.webp">
   <link rel="icon" type="image/png" sizes="768x768" href="/rogers-soft-tech-logo.png">
+  <link rel="apple-touch-icon" href="/rogers-soft-tech-logo.png">
+  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://rogers-soft-tech.com/#organization",
+          "name": "Rogers Soft Tech",
+          "url": "https://rogers-soft-tech.com/",
+          "logo": "https://rogers-soft-tech.com/rogers-soft-tech-logo.png",
+          "email": "support@rogers-soft-tech.com",
+          "slogan": "Software Engineering & Education",
+          "sameAs": ["https://github.com/RogersSoftTech"],
+          "founder": {
+            "@type": "Person",
+            "name": "Joseph Rogers",
+            "jobTitle": "Principal Software Engineer",
+            "sameAs": ["https://www.linkedin.com/in/joseph-w-rogers/"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rogers-soft-tech.com/#website",
+          "name": "Rogers Soft Tech",
+          "url": "https://rogers-soft-tech.com/",
+          "inLanguage": "en-US",
+          "publisher": { "@id": "https://rogers-soft-tech.com/#organization" }
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body>

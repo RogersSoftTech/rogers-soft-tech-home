@@ -1,0 +1,19 @@
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 11;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--action);
+  color: var(--action-ink);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}

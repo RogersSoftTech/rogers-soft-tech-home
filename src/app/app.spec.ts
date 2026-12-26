@@ -1,221 +1,206 @@
+import { provideLocationMocks } from '@angular/common/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { Analytics, CONSENT_KEY, MEASUREMENT_ID } from './analytics';
+import { App } from './app';
 import { routes } from './app.routes';
 import { Home } from './home';
+import { PageMetadata, SITE_ORIGIN } from './page-metadata';
+import { SiteFooter } from './site-footer';
+import { SiteHeader } from './site-header';
+
+const ATLAS = 'https://engineering-atlas.rogers-soft-tech.com';
+const texts = (root: Element, selector: string) =>
+  [...root.querySelectorAll(selector)].map((el) => el.textContent?.replace(/\s+/g, ' ').trim());
+
+beforeEach(() => {
+  localStorage.clear();
+  TestBed.configureTestingModule({ providers: [provideRouter(routes), provideLocationMocks()] });
+});
+
+describe('theme selection', () => {
+  let media: EventTarget & { matches: boolean };
+
+  beforeEach(() => {
+    media = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal('matchMedia', vi.fn(() => media));
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+    document.documentElement.classList.remove('app-dark');
+    vi.unstubAllGlobals();
+  });
+
+  const isDark = () => document.documentElement.classList.contains('app-dark');
+  async function header() {
+    const fixture = TestBed.createComponent(SiteHeader);
+    await fixture.whenStable();
+    return fixture.nativeElement.querySelector('select') as HTMLSelectElement;
+  }
+  function choose(select: HTMLSelectElement, value: string) {
+    select.value = value;
+    select.dispatchEvent(new Event('change'));
+  }
+
+  it('follows changes to the system preference by default', async () => {
+    expect((await header()).value).toBe('system');
+    expect(isDark()).toBe(true);
+    media.matches = false;
+    media.dispatchEvent(new Event('change'));
+    expect(isDark()).toBe(false);
+  });
+
+  it('keeps an override, and returns to following the system', async () => {
+    const select = await header();
+    choose(select, 'light');
+    expect(localStorage.getItem('theme-preference')).toBe('light');
+    media.dispatchEvent(new Event('change'));
+    expect(isDark()).toBe(false);
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const reloaded = await header();
+    expect(reloaded.value).toBe('light');
+    choose(reloaded, 'dark');
+    expect(isDark()).toBe(true);
+    choose(reloaded, 'system');
+    expect(localStorage.getItem('theme-preference')).toBeNull();
+  });
+});
 
 describe('home page', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
-  });
-
-  describe('theme selection', () => {
-    let media: EventTarget & { matches: boolean };
-
-    beforeEach(() => {
-      localStorage.removeItem('theme-preference');
-      media = Object.assign(new EventTarget(), { matches: true });
-      vi.stubGlobal('matchMedia', vi.fn(() => media));
-    });
-
-    afterEach(() => {
-      localStorage.removeItem('theme-preference');
-      document.documentElement.classList.remove('app-dark');
-      vi.unstubAllGlobals();
-    });
-
-    it('follows changes to the system preference by default', () => {
-      const fixture = TestBed.createComponent(Home);
-      fixture.detectChanges();
-      const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
-
-      expect(select.value).toBe('system');
-      expect(document.documentElement.classList.contains('app-dark')).toBe(true);
-
-      media.matches = false;
-      media.dispatchEvent(new Event('change'));
-      expect(document.documentElement.classList.contains('app-dark')).toBe(false);
-    });
-
-    it('persists an override and returns to following the system', () => {
-      const fixture = TestBed.createComponent(Home);
-      fixture.detectChanges();
-      let select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
-      select.value = 'light';
-      select.dispatchEvent(new Event('change'));
-
-      expect(localStorage.getItem('theme-preference')).toBe('light');
-      expect(document.documentElement.classList.contains('app-dark')).toBe(false);
-      media.dispatchEvent(new Event('change'));
-      expect(document.documentElement.classList.contains('app-dark')).toBe(false);
-
-      fixture.destroy();
-      const reloaded = TestBed.createComponent(Home);
-      reloaded.detectChanges();
-      select = reloaded.nativeElement.querySelector('select') as HTMLSelectElement;
-      expect(select.value).toBe('light');
-      select.value = 'dark';
-      select.dispatchEvent(new Event('change'));
-      expect(localStorage.getItem('theme-preference')).toBe('dark');
-      expect(document.documentElement.classList.contains('app-dark')).toBe(true);
-
-      select.value = 'system';
-      select.dispatchEvent(new Event('change'));
-      expect(localStorage.getItem('theme-preference')).toBeNull();
-      media.matches = false;
-      media.dispatchEvent(new Event('change'));
-      expect(document.documentElement.classList.contains('app-dark')).toBe(false);
-    });
-  });
-
-  it('renders the product links in the requested order at the root URL', async () => {
+  async function home(url = '/') {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/', Home);
-    const links = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLAnchorElement>('.product-card'));
+    await harness.navigateByUrl(url, Home);
+    return harness.routeNativeElement!;
+  }
 
-    expect(links.map((link) => [link.querySelector('h3')?.textContent, link.href])).toEqual([
-      ['Engineering Atlas', 'https://engineering-atlas.rogers-soft-tech.com/coming-soon'],
-      ['My Money', 'https://my-money.rogers-soft-tech.com/'],
-      ['MassLottery', 'https://mass-lottery.rogers-soft-tech.com/'],
-      ['Workstation Provisioning', undefined],
+  it('leads with the company and its flagship product', async () => {
+    const page = await home();
+    expect(texts(page, 'h1')).toEqual(['Software Engineering & Education']);
+    expect(texts(page, 'h2')[0]).toBe('Introducing Engineering Atlas');
+    const [explore, products] = page.querySelectorAll<HTMLAnchorElement>('.hero a');
+    expect(explore.textContent).toContain('Explore Engineering Atlas');
+    expect(explore.href).toBe(`${ATLAS}/welcome`);
+    expect(products.getAttribute('href')).toBe('/#products-applications');
+    expect(page.querySelector('#products-applications')).not.toBeNull();
+  });
+
+  it('never calls the product "2.0", and states a price or date nowhere', async () => {
+    expect((await home()).textContent).not.toMatch(/2\.0|\$\d/);
+  });
+
+  it('keeps every other product, with its status, link and disclaimer', async () => {
+    const page = await home();
+    const cards = [...page.querySelectorAll<HTMLElement>('.product-card')];
+    expect(
+      cards.map((card) => [
+        card.querySelector('h4')?.textContent,
+        card.querySelector('.product-status')?.textContent,
+        card.querySelector('a')?.href,
+      ]),
+    ).toEqual([
+      ['My Money', 'Coming Soon', 'https://my-money.rogers-soft-tech.com/'],
+      ['MassLottery', undefined, 'https://mass-lottery.rogers-soft-tech.com/'],
+      ['Workstation Provisioning', 'Release Candidate', undefined],
     ]);
-  });
-
-  it('displays product categories, descriptions, and technologies', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/', Home);
-    const cards = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLElement>('.product-card'));
-
-    expect(cards.map((card) => ({
-      category: card.querySelector('.product-category')?.textContent?.trim(),
-      description: card.querySelector('.product-description')?.textContent?.trim(),
-      technologies: card.querySelector('h3.product-technologies')?.textContent?.trim(),
-      callToAction: card.querySelector('.product-cta')?.textContent?.trim(),
-    }))).toEqual([
-      {
-        category: 'Engineering Education',
-        description:
-          'Practical software engineering education, hands-on assignments, system design, and professional development.',
-        technologies: 'TypeScript and C#',
-        callToAction: 'Explore Engineering Atlas →',
-      },
-      {
-        category: 'Personal Finance',
-        description: 'A clear, private view of your income, bills, and pay dates, planned month by month.',
-        technologies: 'TypeScript and C#',
-        callToAction: 'Explore My Money →',
-      },
-      {
-        category: 'Recreational Application',
-        description: 'An independent recreational application for Massachusetts Lottery random number generation.',
-        technologies: 'Python and Flask',
-        callToAction: 'Explore MassLottery →',
-      },
-      {
-        category: 'Developer Tooling',
-        description:
-          'Repeatable, configuration-driven setup of Windows 11 engineering workstations: IDEs, SDKs, WSL, Docker services, and AI tools, with verification and restart recovery.',
-        technologies: 'PowerShell and Docker',
-        callToAction: undefined,
-      },
-    ]);
-  });
-
-  it('separates the primary product from Labs and displays the status and disclaimer', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/', Home);
-    const page = harness.routeNativeElement!;
-    const products = page.querySelector<HTMLElement>('#products-applications')!;
-    const labs = page.querySelector<HTMLElement>('#labs')!;
-
-    expect(products.querySelectorAll('.product-card').length).toBe(2);
-    expect(products.querySelector('h3')?.textContent?.trim()).toBe('Engineering Atlas');
-    expect(products.querySelector('.product-status')?.textContent?.trim()).toBe('Coming Soon');
-    expect(products.querySelector('.product-disclaimer')).toBeNull();
-    expect(labs.querySelector('h2')?.textContent?.trim()).toBe('Rogers Soft Tech Labs');
-    expect(labs.querySelector('.section-heading > p')?.textContent?.trim()).toBe(
-      'A space for experimentation, creative engineering, and recreational software projects.',
-    );
-    expect(labs.querySelectorAll('.product-card').length).toBe(2);
-    const unlinked = labs.querySelectorAll<HTMLElement>('.product-card')[1];
-    expect(unlinked.tagName).toBe('ARTICLE');
-    expect(unlinked.querySelector('a, .arrow, .product-cta')).toBeNull();
-    expect(labs.querySelector('h3')?.textContent?.trim()).toBe('MassLottery');
-    expect(labs.querySelector('.product-disclaimer')?.textContent?.trim()).toBe(
-      'For entertainment purposes only. This application is not affiliated with the Massachusetts State Lottery and does not improve the odds of winning.',
+    expect(page.querySelector('#labs .product-disclaimer')?.textContent).toContain(
+      'not affiliated with the Massachusetts State Lottery',
     );
   });
 
-  it('shows each product emblem on its matching product card', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/', Home);
-    const cards = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLElement>('.product-card'));
-
-    expect(cards.map((card) => {
-      const image = card.querySelector<HTMLImageElement>('.product-image');
-      return [image?.getAttribute('src'), image?.alt];
-    })).toEqual([
-      ['/engineering-atlas-logo.png', 'Engineering Atlas education badge'],
-      [undefined, undefined],
-      ['/mass-lottery-emblem.png', 'Mass Lottery logo with lottery balls'],
-      [undefined, undefined],
-    ]);
+  it('introduces the founder with the existing details', async () => {
+    const about = (await home()).querySelector('#about')!;
+    expect(about.textContent).toContain('nearly 20 years');
+    expect(texts(about, '.about-highlights strong')).toEqual(['~400', '~1.6M', '9+ years']);
+    expect(about.querySelector('a[href*="linkedin.com"]')).not.toBeNull();
   });
 
-  it('displays the business messaging and navigation calls to action', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/', Home);
-    const page = harness.routeNativeElement!;
-
-    expect(page.querySelector('h1')?.textContent?.trim()).toBe('Learn. Design. Build.');
-    expect(page.querySelector('.hero-subtitle')?.textContent?.trim()).toBe('Software Engineering & Education');
-    expect(page.querySelector('.intro')?.textContent?.trim()).toBe(
-      'Advance your engineering skills through practical education, reusable software solutions, and innovative applications built for real-world challenges.',
-    );
-    expect(page.querySelector('.hero-actions a')?.getAttribute('href')).toBe(
-      'https://engineering-atlas.rogers-soft-tech.com/coming-soon',
-    );
-    expect(page.querySelector('.secondary-link')?.getAttribute('href')).toBe('/#products-applications');
-    expect(page.querySelector('.products')?.id).toBe('products-applications');
-    expect(page.querySelector('.header-link')?.getAttribute('href')).toBe('/#products-applications');
-    expect(page.querySelector('.header-nav a[href="/#labs"]')?.textContent).toContain('Labs');
-  });
-
-  it('redirects /home to the root URL', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/home', Home);
-
+  it('is also reached at /home', async () => {
+    await home('/home');
     expect(TestBed.inject(Router).url).toBe('/');
   });
 
-  it('displays the education badge', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/', Home);
-    const badge = harness.routeNativeElement!.querySelector<HTMLImageElement>('.hero-art');
+  it('passes campaign tags, and nothing else, on to Engineering Atlas', async () => {
+    history.replaceState(null, '', '/?utm_source=linkedin&utm_campaign=engineering_gap&gclid=1');
+    const footer = TestBed.createComponent(SiteFooter);
+    await footer.whenStable();
+    expect(footer.nativeElement.querySelector('nav a').href).toBe(
+      `${ATLAS}/welcome?utm_source=linkedin&utm_campaign=engineering_gap`,
+    );
+    history.replaceState(null, '', '/');
+  });
+});
 
-    expect(badge?.getAttribute('src')).toBe('/rogers-soft-tech-logo.png');
-    expect(badge?.alt).toBe('Rogers SoftTech circular logo');
+describe('page metadata', () => {
+  it('gives every page its own title, description and canonical address', async () => {
+    TestBed.inject(PageMetadata).start();
+    const seen = new Set<string>();
+    for (const path of ['/', '/privacy', '/terms']) {
+      await TestBed.inject(Router).navigateByUrl(path);
+      const content = (selector: string) =>
+        document.head.querySelector(selector)?.getAttribute('content');
+      expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+        SITE_ORIGIN + path,
+      );
+      expect(content('meta[property="og:title"]')).toBe(document.title);
+      seen.add(document.title).add(content('meta[name="description"]')!);
+    }
+    expect(seen.size).toBe(6);
+  });
+});
+
+describe('analytics consent', () => {
+  const script = () => document.head.querySelector('script[src*="googletagmanager"]');
+  type Win = Window & { dataLayer?: ArrayLike<unknown>[] };
+  const layer = () => ((window as Win).dataLayer ?? []).map((entry) => Array.from(entry));
+
+  afterEach(() => {
+    script()?.remove();
+    delete (window as Win).dataLayer;
   });
 
-  it('links to and displays the founder’s professional background', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/', Home);
-    const page = harness.routeNativeElement!;
-    const about = page.querySelector<HTMLElement>('#about')!;
+  async function banner() {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const click = async (name: string) => {
+      const buttons = [...fixture.nativeElement.querySelectorAll('app-consent-banner button')];
+      buttons.find((button) => button.textContent === name).click();
+      await fixture.whenStable();
+    };
+    return { page: fixture.nativeElement as HTMLElement, click };
+  }
 
-    expect(page.querySelector('.header-nav a[href="/#about"]')).not.toBeNull();
-    expect(about.querySelector('h2')?.textContent).toContain('Joseph W. Rogers');
-    expect(about.querySelector('img')?.getAttribute('src')).toBe('/github-profile.jpg');
-    expect(about.querySelector('img')?.getAttribute('alt')).toBe('Joseph W. Rogers');
-    expect(about.querySelector('a[href="https://www.linkedin.com/in/joseph-w-rogers/"]')).not.toBeNull();
-    expect(about.textContent).toContain('Principal Software Engineer');
-    expect(about.querySelector('.about-highlights')?.textContent).toContain('~1.6M');
-    expect(about.textContent).toContain('I designed the Azure migration of our existing feature flag platform');
-    expect(about.textContent).toContain('about 1.6 million requests per day as measured in Dynatrace');
-    expect(about.textContent).toContain('I also refactored our existing C#/.NET SMTP relay');
-    expect(about.textContent).toContain('UK Ministry of Defence');
-    expect(about.textContent).toContain('Application Insights');
-    expect(about.textContent).toContain('Established December 2026');
-    expect(about.querySelector('a[href="https://engineering-atlas.rogers-soft-tech.com/preview/lesson"]')?.textContent).toContain('Big O');
+  it('loads nothing from Google before a choice or after Decline', async () => {
+    const { page, click } = await banner();
+    expect(script()).toBeNull();
+    TestBed.inject(Analytics).event('cta_click', { cta: 'x', location: 'y' });
+    expect(layer()).toEqual([]);
+
+    await click('Decline');
+    expect(script()).toBeNull();
+    expect(localStorage.getItem(CONSENT_KEY)).toBe('denied');
+    expect(page.querySelector('app-consent-banner section')).toBeNull();
+  });
+
+  it('loads Google Analytics after Accept, refuses ad features and counts clicks', async () => {
+    const { page, click } = await banner();
+    await click('Accept');
+    expect(script()?.getAttribute('src')).toContain(MEASUREMENT_ID);
+    expect(layer()[0]).toEqual([
+      'consent',
+      'default',
+      expect.objectContaining({ ad_storage: 'denied', ad_user_data: 'denied' }),
+    ]);
+    const button = page.querySelector<HTMLAnchorElement>('app-site-header .button')!;
+    button.addEventListener('click', (event) => event.preventDefault());
+    button.click();
+    expect(layer().at(-1)).toEqual([
+      'event',
+      'cta_click',
+      { cta: 'engineering_atlas', location: 'header' },
+    ]);
   });
 });

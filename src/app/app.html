@@ -1,1 +1,5 @@
-<router-outlet />
+<a class="skip-link" href="#main-content" (click)="main.focus()">Skip to main content</a>
+<app-site-header />
+<main #main id="main-content" tabindex="-1"><router-outlet /></main>
+<app-site-footer />
+<app-consent-banner />

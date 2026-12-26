@@ -1,22 +1,53 @@
 /* Shared Rogers Soft Tech tokens: light on :root, dark on :root.app-dark (ADR-0007). */
 @import 'rogers-soft-tech-design/tokens.css';
 
-/* Local names alias the shared tokens; new CSS can use var(--rst-*) directly. */
+@font-face {
+  font-family: 'Manrope Web';
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans Web';
+  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+/* Stand-ins with the same proportions, so text doesn't move when the typefaces arrive. */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 106%;
+  ascent-override: 100%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 104%;
+  ascent-override: 95%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 :root {
-  --page-background: var(--rst-paper);
-  --heading-color: var(--rst-ink);
-  --brand-color: var(--rst-ink);
-  --body-text: var(--rst-ink);
-  --muted-text: var(--rst-muted);
-  --intro-text: var(--rst-muted);
-  --eyebrow-text: var(--rst-accent);
-  --number-text: var(--rst-muted);
-  --accent-text: var(--rst-accent);
-  --action-text: var(--rst-accent);
-  --arrow-color: var(--rst-accent);
-  --divider-color: var(--rst-line);
-  --control-background: var(--rst-surface);
-  --focus-color: var(--rst-focus);
+  --rst-font-heading: 'Manrope Web', 'Manrope Fallback', 'Segoe UI', sans-serif;
+  --rst-font-body: 'DM Sans Web', 'DM Sans Fallback', 'Segoe UI', sans-serif;
+  --action: #0068b4;
+  --action-hover: #00528f;
+  --action-ink: #fff;
+  --field-border: #6f8599;
+}
+
+:root.app-dark {
+  --action: #00d7fc;
+  --action-hover: #7cecff;
+  --action-ink: #010f1f;
+  --field-border: #8a9bab;
 }
 
 * {
@@ -29,146 +60,95 @@ html {
 
 body {
   margin: 0;
-  background: var(--page-background);
-  color: var(--heading-color);
+  background: var(--rst-paper);
+  color: var(--rst-ink);
   font-family: var(--rst-font-body);
+  font-size: 17px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--rst-font-heading);
+}
+
+a {
+  color: var(--rst-accent);
+  text-underline-offset: 3px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus-color);
-  outline-offset: 4px;
+  outline: 3px solid var(--rst-focus);
+  outline-offset: 3px;
 }
 
-.theme-control {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px;
-  color: var(--body-text);
-  font-size: 14px;
-}
-
-.theme-control select {
-  padding: 7px 8px;
-  border: 1px solid var(--divider-color);
+.button {
+  display: inline-block;
+  padding: 14px 22px;
   border-radius: 6px;
-  background: var(--control-background);
-  color: var(--body-text);
-  font: inherit;
+  background: var(--action);
+  color: var(--action-ink);
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.button:hover {
+  background: var(--action-hover);
+}
+
+.button.quiet {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--field-border);
+  color: var(--rst-ink);
+}
+
+.button.quiet:hover {
+  background: var(--rst-surface-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Privacy Policy and Terms of Use */
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 88px;
+  line-height: 1.65;
+}
+
+.legal h1 {
+  margin: 0 0 8px;
+  font-size: clamp(34px, 5vw, 48px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.legal h2 {
+  margin: 36px 0 8px;
+  font-size: 24px;
+}
+
+.legal .updated {
+  color: var(--rst-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
 
-/*
- * Buttons and cards. These were PrimeNG's Button and Card with the shared Aura blue preset; the values below
- * reproduce what that rendered (blue-600 / blue-400 primary, hover one step darker or lighter), so the page
- * looks the same without the PrimeNG dependency or its license key.
- */
-:root {
-  --button-primary: #2563eb;
-  --button-primary-hover: #1d4ed8;
-  --button-primary-active: #1e40af;
-  --button-primary-text: #ffffff;
-  --button-text-hover: #eff6ff;
-  --button-text-active: #dbeafe;
-}
-
-.app-dark {
-  --button-primary: #60a5fa;
-  --button-primary-hover: #93c5fd;
-  --button-primary-active: #bfdbfe;
-  --button-primary-text: #18181b;
-  --button-text-hover: rgb(96 165 250 / 4%);
-  --button-text-active: rgb(96 165 250 / 16%);
-}
-
-.button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 6px 10px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 21px;
-  text-decoration: none;
-  cursor: pointer;
-  user-select: none;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s,
-    outline-color 0.2s,
-    box-shadow 0.2s;
-}
-
-.button:focus-visible {
-  outline: 1px solid var(--button-primary);
-  outline-offset: 2px;
-}
-
-.button-primary {
-  border-color: var(--button-primary);
-  background: var(--button-primary);
-  color: var(--button-primary-text);
-}
-
-.button-primary:hover {
-  border-color: var(--button-primary-hover);
-  background: var(--button-primary-hover);
-}
-
-.button-primary:active {
-  border-color: var(--button-primary-active);
-  background: var(--button-primary-active);
-}
-
-.button-text {
-  background: transparent;
-  color: var(--button-primary);
-}
-
-.button-text:hover {
-  background: var(--button-text-hover);
-}
-
-.button-text:active {
-  background: var(--button-text-active);
-}
-
-/* Product cards: brand surfaces with the logos' silver edge. */
-.card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 12px;
-  line-height: 1.5;
-  box-shadow:
-    0 1px 3px 0 rgb(0 0 0 / 10%),
-    0 1px 2px -1px rgb(0 0 0 / 10%);
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 18px;
-}
-
-.product-card .card {
-  border: 1px solid var(--rst-silver-edge);
-  background: var(--rst-surface);
-  color: var(--rst-ink);
-  transition: border-color 150ms ease;
-}
-
-.product-card:hover .card {
-  border-color: var(--rst-card-hover-border);
+  .button {
+    transition: none;
+  }
 }
