@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ConsentBanner } from './consent-banner';
+import { SiteFooter } from './site-footer';
+import { SiteHeader } from './site-header';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [ConsentBanner, RouterOutlet, SiteFooter, SiteHeader],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

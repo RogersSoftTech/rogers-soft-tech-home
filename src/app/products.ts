@@ -1,0 +1,60 @@
+export interface Product {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  technologies: string;
+  /** Omit for a description-only card, such as a private project. */
+  url?: string;
+  callToAction?: string;
+  status?: string;
+  disclaimer?: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
+}
+
+/** Every product except Engineering Atlas, which has its own section above these on the home page. */
+export const products: readonly Product[] = [
+  {
+    id: 'my_money',
+    name: 'My Money',
+    category: 'Personal Finance',
+    status: 'Coming Soon',
+    description:
+      'A clear, private view of your income, bills, and pay dates, planned month by month.',
+    technologies: 'TypeScript and C#',
+    url: 'https://my-money.rogers-soft-tech.com/',
+    callToAction: 'Explore My Money',
+  },
+];
+
+/** Experiments and recreational projects. */
+export const labs: readonly Product[] = [
+  {
+    id: 'mass_lottery',
+    name: 'MassLottery',
+    category: 'Recreational Application',
+    description:
+      'An independent recreational application for Massachusetts Lottery random number generation.',
+    technologies: 'Python and Flask',
+    url: 'https://mass-lottery.rogers-soft-tech.com/',
+    callToAction: 'Explore MassLottery',
+    disclaimer:
+      'For entertainment purposes only. This application is not affiliated with the Massachusetts State Lottery and does not improve the odds of winning.',
+    image: {
+      src: '/mass-lottery-emblem.webp',
+      alt: 'Mass Lottery logo with lottery balls',
+    },
+  },
+  {
+    id: 'workstation_provisioning',
+    name: 'Workstation Provisioning',
+    category: 'Developer Tooling',
+    status: 'Release Candidate',
+    description:
+      'Repeatable, configuration-driven setup of Windows 11 engineering workstations: IDEs, SDKs, WSL, Docker services, and AI tools, with verification and restart recovery.',
+    technologies: 'PowerShell and Docker',
+  },
+];

@@ -3,8 +3,25 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
     loadComponent: () => import('./home').then((module) => module.Home),
-    title: 'Rogers Soft Tech | Home',
+    title: 'Rogers Soft Tech | Software Engineering & Education',
+    data: {
+      description:
+        'Rogers Soft Tech builds practical software and Engineering Atlas, a learning platform for software engineers covering fundamentals, system design and architecture.',
+    },
+  },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./privacy-page').then((module) => module.PrivacyPage),
+    title: 'Privacy Policy | Rogers Soft Tech',
+    data: { description: 'What rogers-soft-tech.com collects, why, and how to change your choice.' },
+  },
+  {
+    path: 'terms',
+    loadComponent: () => import('./terms-page').then((module) => module.TermsPage),
+    title: 'Terms of Use | Rogers Soft Tech',
+    data: { description: 'The terms for using rogers-soft-tech.com and the products it links to.' },
   },
   {
     path: 'home',
