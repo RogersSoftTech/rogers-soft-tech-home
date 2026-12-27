@@ -117,6 +117,7 @@ describe('home page', () => {
     expect(texts(about, '.about-highlights strong')).toEqual(['~400', '~1.6M', '9+ years']);
     expect(about.querySelector('a[href*="linkedin.com"]')).not.toBeNull();
     expect(about.textContent).toContain('Staff Sergeant (E-5)');
+    expect(about.textContent).not.toMatch(/\b(I|my|My)\b/);
     expect(about.querySelector('.mission')!.textContent).toContain('a veteran-owned business');
   });
 
