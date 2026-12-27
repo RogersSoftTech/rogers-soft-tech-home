@@ -116,6 +116,7 @@ describe('home page', () => {
     expect(about.textContent).toContain('nearly 20 years');
     expect(texts(about, '.about-highlights strong')).toEqual(['~400', '~1.6M', '9+ years']);
     expect(about.querySelector('a[href*="linkedin.com"]')).not.toBeNull();
+    expect(about.textContent).toContain('U.S. Air Force veteran');
   });
 
   it('is also reached at /home', async () => {
