@@ -28,8 +28,8 @@ export const products: readonly Product[] = [
     url: 'https://my-money.rogers-soft-tech.com/',
     callToAction: 'Explore My Money',
     image: {
-      src: '/my-money-icon.webp',
-      alt: 'My Money logo with a gold coin and a rising chart',
+      src: '/my-money-logo.webp',
+      alt: 'My Money logo with a laptop, a rising chart and coins',
     },
   },
 ];

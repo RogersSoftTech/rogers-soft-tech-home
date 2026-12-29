@@ -214,6 +214,7 @@ figcaption {
 
 .product-card img {
   margin-bottom: 16px;
+  border-radius: 50%;
 }
 
 .product-card p {
