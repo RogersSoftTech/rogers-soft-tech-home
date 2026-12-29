@@ -29,6 +29,19 @@ export const products: readonly Product[] = [
     callToAction: 'Explore My Money',
   },
   {
+    id: 'hestialink',
+    name: 'HestiaLink',
+    category: 'School and Family',
+    status: 'In Development',
+    description:
+      'School and home, connected. One simple place for families to see grades, assignments, and messages from teachers, in English and Spanish.',
+    technologies: 'C#, Angular, and PostgreSQL',
+    image: {
+      src: '/hestialink-badge.webp',
+      alt: 'HestiaLink logo with a house, a flame, and an open book',
+    },
+  },
+  {
     id: 'dev_tools',
     name: 'Dev Tools',
     category: 'Developer Tooling',
