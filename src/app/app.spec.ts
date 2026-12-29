@@ -10,7 +10,7 @@ import { PageMetadata, SITE_ORIGIN } from './page-metadata';
 import { SiteFooter } from './site-footer';
 import { SiteHeader } from './site-header';
 
-const ATLAS = 'https://engineering-atlas.rogers-soft-tech.com';
+const ATLAS = 'https://runbook.rogers-soft-tech.com';
 const texts = (root: Element, selector: string) =>
   [...root.querySelectorAll(selector)].map((el) => el.textContent?.replace(/\s+/g, ' ').trim());
 

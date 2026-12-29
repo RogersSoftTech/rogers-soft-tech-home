@@ -2,7 +2,7 @@ import { afterNextRender, inject, Injectable, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 
 /** The product's current address. It keeps the former name, Engineering Atlas, until a new subdomain is chosen. */
-export const ATLAS_ORIGIN = 'https://engineering-atlas.rogers-soft-tech.com';
+export const ATLAS_ORIGIN = 'https://runbook.rogers-soft-tech.com';
 
 /**
  * Links to Runbook & Reason. When a visitor arrives from a tagged campaign link, the same utm_* tags go along, so a
