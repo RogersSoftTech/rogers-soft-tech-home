@@ -115,6 +115,7 @@ describe('home page', () => {
     ).toEqual([
       ['My Money', 'Coming Soon', 'https://my-money.rogers-soft-tech.com/'],
       ['HestiaLink', 'In Development', undefined],
+      ['Dev Tools', 'In Development', undefined],
       ['MassLottery', undefined, 'https://mass-lottery.rogers-soft-tech.com/'],
       ['Workstation Provisioning', 'Release Candidate', undefined],
     ]);

@@ -178,7 +178,7 @@ figcaption {
 /* Other products */
 .shelf {
   display: grid;
-  gap: 48px;
+  gap: 40px;
   margin-top: 40px;
 }
 
@@ -186,9 +186,9 @@ figcaption {
   color: var(--rst-muted);
 }
 
-.product-grid {
+.card-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 20px;
 }
 
@@ -355,7 +355,7 @@ figcaption {
     gap: 16px;
   }
 
-  .product-grid,
+  .card-grid,
   .founder,
   .about-highlights {
     grid-template-columns: minmax(0, 1fr);

@@ -41,6 +41,19 @@ export const products: readonly Product[] = [
       alt: 'HestiaLink logo with a house, a flame, and an open book',
     },
   },
+  {
+    id: 'dev_tools',
+    name: 'Dev Tools',
+    category: 'Developer Tooling',
+    status: 'In Development',
+    description:
+      'A desktop app for the routine work around a codebase: searching repositories, calling and load testing APIs, planning capacity, and inspecting tokens and JSON.',
+    technologies: 'Angular and Electron',
+    image: {
+      src: '/dev-tools-icon.webp',
+      alt: 'Dev Tools logo with a laptop and a gear',
+    },
+  },
 ];
 
 /** Experiments and recreational projects. */
