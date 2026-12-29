@@ -8,7 +8,7 @@ export const routes: Routes = [
     title: 'Rogers Soft Tech | Software Engineering & Education',
     data: {
       description:
-        'Rogers Soft Tech builds practical software and Engineering Atlas, a learning platform for software engineers covering fundamentals, system design and architecture.',
+        'Rogers Soft Tech builds practical software and Runbook & Reason, a learning platform for software engineers covering fundamentals, system design and architecture.',
     },
   },
   {

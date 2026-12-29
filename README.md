@@ -3,7 +3,7 @@
 The company website: the home page at `/`, the Privacy Policy at `/privacy` and
 the Terms of Use at `/terms`. `/home` still works and shows the home page.
 
-It introduces Rogers Soft Tech, features Engineering Atlas, lists the other
+It introduces Rogers Soft Tech, features Runbook & Reason, lists the other
 products, and describes the founder's professional experience.
 
 ## Run locally
@@ -42,23 +42,29 @@ rewrite in `public/staticwebapp.config.json`, and an entry in
 | What | Where |
 |---|---|
 | Page text and layout | `src/app/home.html`, `home.css` |
-| Products other than Engineering Atlas | `src/app/products.ts` |
+| Products other than Runbook & Reason | `src/app/products.ts` |
 | Hero drawing | `src/app/drawing-sheet.ts` |
 | Titles, descriptions, canonical links, sharing tags | `src/app/app.routes.ts`, `page-metadata.ts`, `src/index.html` |
 | Consent and analytics | `src/app/analytics.ts`, `consent-banner.ts` |
-| Links to Engineering Atlas, with campaign tags | `src/app/atlas-link.ts` |
+| Links to Runbook & Reason, with campaign tags | `src/app/atlas-link.ts` |
 
 ## Styling
 
 The page uses plain Angular and CSS, with colors and the theme logic from the
 shared `rogers-soft-tech-design` package (ADR-0007). Manrope (headings) and DM
 Sans (text) are self-hosted in `public/fonts` under the SIL Open Font License.
-Buttons and shared rules are in `src/styles.css`. The Engineering Atlas section
+Buttons and shared rules are in `src/styles.css`. The Runbook & Reason section
 is navy in both themes, to match its logo.
 
 Images are WebP at about twice their displayed size. `rogers-soft-tech-share-v2.png`
 (1200 x 630) is the picture shown when a link is shared; if its wording changes,
 give it a new file name so that LinkedIn and others fetch it again.
+
+Runbook & Reason was called Engineering Atlas until December 2026. The old name
+stays only where something depends on it: the product's current web address in
+`src/app/atlas-link.ts`, the `engineering_atlas` analytics value (so reports
+stay continuous), code names such as `AtlasLinks`, and the repository name.
+The new logo is the approved compact badge; never redraw or recolor it.
 
 ## Add a product
 
@@ -82,7 +88,7 @@ container is no longer used here.
 
 Tag links in posts and ads with `utm_source`, `utm_medium`, `utm_campaign`,
 `utm_content` and `utm_term`. Google Analytics reads them, and links from here to
-Engineering Atlas carry the same tags on. For example:
+Runbook & Reason carry the same tags on. For example:
 
 ```text
 https://rogers-soft-tech.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=engineering_gap&utm_content=performance_challenge
