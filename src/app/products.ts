@@ -27,6 +27,10 @@ export const products: readonly Product[] = [
     technologies: 'TypeScript and C#',
     url: 'https://my-money.rogers-soft-tech.com/',
     callToAction: 'Explore My Money',
+    image: {
+      src: '/my-money-icon.webp',
+      alt: 'My Money logo with a gold coin and a rising chart',
+    },
   },
 ];
 
