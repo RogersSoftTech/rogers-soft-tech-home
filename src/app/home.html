@@ -69,16 +69,18 @@
     <div class="shelf">
       <div>
         <h3>Applications</h3>
-        @for (product of products; track product.id) {
-          <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: product }" />
-        }
+        <div class="card-grid">
+          @for (product of products; track product.id) {
+            <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: product }" />
+          }
+        </div>
       </div>
       <div id="labs">
         <h3>Rogers Soft Tech Labs</h3>
         <p class="shelf-note">
           A space for experimentation, creative engineering, and recreational software projects.
         </p>
-        <div class="labs-grid">
+        <div class="card-grid">
           @for (product of labs; track product.id) {
             <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: product }" />
           }
