@@ -80,12 +80,23 @@ describe('home page', () => {
   it('leads with the company and its flagship product', async () => {
     const page = await home();
     expect(texts(page, 'h1')).toEqual(['Software Engineering & Education']);
-    expect(texts(page, 'h2')[0]).toBe('Introducing Engineering Atlas');
+    expect(texts(page, 'h2')[0]).toBe('Introducing Runbook & Reason');
     const [explore, products] = page.querySelectorAll<HTMLAnchorElement>('.hero a');
-    expect(explore.textContent).toContain('Explore Engineering Atlas');
+    expect(explore.textContent).toContain('Explore Runbook & Reason');
     expect(explore.href).toBe(`${ATLAS}/welcome`);
     expect(products.getAttribute('href')).toBe('/#products-applications');
     expect(page.querySelector('#products-applications')).not.toBeNull();
+  });
+
+  it('uses only the new product name in text and image descriptions', async () => {
+    const page = await home();
+    const shared = [TestBed.createComponent(SiteHeader), TestBed.createComponent(SiteFooter)];
+    await Promise.all(shared.map((fixture) => fixture.whenStable()));
+    for (const root of [page, ...shared.map((fixture) => fixture.nativeElement as HTMLElement)]) {
+      const alts = [...root.querySelectorAll('img')].map((image) => image.alt);
+      expect([root.textContent, ...alts].join(' ')).not.toMatch(/Engineering\s+Atlas/i);
+      expect(root.textContent).toContain('Runbook & Reason');
+    }
   });
 
   it('never calls the product "2.0", and states a price or date nowhere', async () => {
@@ -126,7 +137,7 @@ describe('home page', () => {
     expect(TestBed.inject(Router).url).toBe('/');
   });
 
-  it('passes campaign tags, and nothing else, on to Engineering Atlas', async () => {
+  it('passes campaign tags, and nothing else, on to Runbook & Reason', async () => {
     history.replaceState(null, '', '/?utm_source=linkedin&utm_campaign=engineering_gap&gclid=1');
     const footer = TestBed.createComponent(SiteFooter);
     await footer.whenStable();

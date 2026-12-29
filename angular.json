@@ -26,7 +26,7 @@
                 "input": "public"
               },
               {
-                "glob": "*.png",
+                "glob": "rogers-soft-tech-logo.png",
                 "input": "node_modules/rogers-soft-tech-design/logos",
                 "output": "/"
               }
