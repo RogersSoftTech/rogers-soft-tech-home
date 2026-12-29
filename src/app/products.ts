@@ -86,5 +86,9 @@ export const labs: readonly Product[] = [
     description:
       'Repeatable, configuration-driven setup of Windows 11 engineering workstations: IDEs, SDKs, WSL, Docker services, and AI tools, with verification and restart recovery.',
     technologies: 'PowerShell and Docker',
+    image: {
+      src: '/workstation-provisioning-icon.webp',
+      alt: 'Workstation Provisioning logo with a desktop monitor, a download arrow, and a check mark',
+    },
   },
 ];
