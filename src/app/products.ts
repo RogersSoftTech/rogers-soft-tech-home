@@ -53,6 +53,8 @@ export const products: readonly Product[] = [
     description:
       'A Windows desktop app that brings a software developer’s everyday tasks into one place. Search code across GitHub and Bitbucket, call and load test APIs, and estimate how much traffic a system can handle.',
     technologies: 'Angular and Electron',
+    url: '/dev-tools',
+    callToAction: 'See examples from Dev Tools',
     image: {
       src: '/dev-tools-icon.webp',
       alt: 'Dev Tools logo with a laptop and a gear',
@@ -67,7 +69,7 @@ export const products: readonly Product[] = [
       'A desktop app that gets a new Windows 11 PC ready for software development. It checks the PC, installs and configures the tools, then verifies the setup. Businesses can tailor it with their own branding, applications, and roles.',
     technologies: 'Angular, C#, and PowerShell',
     url: '/workstation-provisioning',
-    callToAction: 'See Workstation Provisioning',
+    callToAction: 'See examples from Workstation Provisioning',
     image: {
       src: '/workstation-provisioning-icon.webp',
       alt: 'Workstation Provisioning logo with a desktop monitor, a download arrow, and a check mark',

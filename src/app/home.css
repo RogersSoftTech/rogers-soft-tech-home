@@ -236,21 +236,20 @@ figcaption {
   font-size: 14px;
 }
 
-.product-card:has(a):hover {
-  border-color: var(--rst-accent);
-}
-
 .product-card a {
   padding: 8px 0;
   font-weight: 600;
 }
 
-/* The link covers its card, so a click on the picture or the name opens it too. */
+/* The link covers its card, so a click anywhere on the card opens it. */
 .product-card a::after {
   position: absolute;
-  border-radius: 8px;
-  content: '';
   inset: 0;
+  content: '';
+}
+
+.product-card:has(a):hover {
+  border-color: var(--rst-accent);
 }
 
 /* About */
