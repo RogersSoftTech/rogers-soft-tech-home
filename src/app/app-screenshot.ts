@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 
 export interface Screenshot {
-  /** File name in public/workstation-provisioning, without "-light.webp" or "-dark.webp". */
+  /** File name in public/rigwrench, without "-light.webp" or "-dark.webp". */
   name: string;
   alt: string;
   width: number;
@@ -56,6 +56,6 @@ export interface Screenshot {
 })
 export class AppScreenshot {
   readonly shot = input.required<Screenshot>();
-  protected readonly path = '/workstation-provisioning/';
+  protected readonly path = '/rigwrench/';
   protected readonly schemes = ['light', 'dark'] as const;
 }

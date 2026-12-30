@@ -5,12 +5,12 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { Analytics, CONSENT_KEY, MEASUREMENT_ID } from './analytics';
 import { App } from './app';
 import { routes } from './app.routes';
-import { DevToolsPage } from './dev-tools-page';
+import { DevFlightDeckPage } from './devflightdeck-page';
 import { Home } from './home';
 import { PageMetadata, SITE_ORIGIN } from './page-metadata';
 import { SiteFooter } from './site-footer';
 import { SiteHeader } from './site-header';
-import { WorkstationProvisioningPage } from './workstation-provisioning-page';
+import { RigWrenchPage } from './rigwrench-page';
 
 const ATLAS = 'https://runbook.rogers-soft-tech.com';
 const texts = (root: Element, selector: string) =>
@@ -117,8 +117,8 @@ describe('home page', () => {
     ).toEqual([
       ['My Money', 'Coming Soon', 'https://my-money.rogers-soft-tech.com/'],
       ['HestiaLink', 'In Development', undefined],
-      ['Dev Tools', 'In Development', `${location.origin}/dev-tools`],
-      ['Workstation Provisioning', 'Release Candidate', `${location.origin}/workstation-provisioning`],
+      ['DevFlightDeck', 'In Development', `${location.origin}/devflightdeck`],
+      ['RigWrench', 'Release Candidate', `${location.origin}/rigwrench`],
       ['MassLottery', undefined, 'https://mass-lottery.rogers-soft-tech.com/'],
     ]);
     expect(page.querySelector('#labs .product-disclaimer')?.textContent).toContain(
@@ -152,12 +152,12 @@ describe('home page', () => {
   });
 });
 
-describe('Dev Tools page', () => {
+describe('DevFlightDeck page', () => {
   it('shows an example picture of each main tool and says the app is not out yet', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/dev-tools', DevToolsPage);
+    await harness.navigateByUrl('/devflightdeck', DevFlightDeckPage);
     const page = harness.routeNativeElement!;
-    expect(texts(page, 'h1')).toEqual(['Dev Tools']);
+    expect(texts(page, 'h1')).toEqual(['DevFlightDeck']);
     expect(page.querySelector('.status')?.textContent).toContain('In development');
     const pictures = [...page.querySelectorAll<HTMLImageElement>('.example img')];
     expect(pictures).toHaveLength(6);
@@ -165,12 +165,12 @@ describe('Dev Tools page', () => {
   });
 });
 
-describe('Workstation Provisioning page', () => {
+describe('RigWrench page', () => {
   it('shows described screenshots in both themes and does not offer a download', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/workstation-provisioning', WorkstationProvisioningPage);
+    await harness.navigateByUrl('/rigwrench', RigWrenchPage);
     const page = harness.routeNativeElement!;
-    expect(texts(page, 'h1')).toEqual(['Workstation Provisioning']);
+    expect(texts(page, 'h1')).toEqual(['RigWrench']);
     const shots = [...page.querySelectorAll<HTMLImageElement>('app-screenshot img')];
     expect(shots).toHaveLength(8);
     expect(shots.every((shot) => shot.alt.length > 0)).toBe(true);
@@ -183,7 +183,7 @@ describe('page metadata', () => {
   it('gives every page its own title, description and canonical address', async () => {
     TestBed.inject(PageMetadata).start();
     const seen = new Set<string>();
-    for (const path of ['/', '/dev-tools', '/workstation-provisioning', '/privacy', '/terms']) {
+    for (const path of ['/', '/devflightdeck', '/rigwrench', '/privacy', '/terms']) {
       await TestBed.inject(Router).navigateByUrl(path);
       const content = (selector: string) =>
         document.head.querySelector(selector)?.getAttribute('content');

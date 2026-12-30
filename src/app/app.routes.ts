@@ -12,22 +12,22 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'dev-tools',
-    loadComponent: () => import('./dev-tools-page').then((module) => module.DevToolsPage),
-    title: 'Dev Tools | Rogers Soft Tech',
+    path: 'devflightdeck',
+    loadComponent: () => import('./devflightdeck-page').then((module) => module.DevFlightDeckPage),
+    title: 'DevFlightDeck | Rogers Soft Tech',
     data: {
       description:
-        'See examples from Dev Tools, a Windows desktop app in development for code search, API calls, load tests, capacity planning and other everyday developer tasks.',
+        'See examples from DevFlightDeck, a Windows desktop app in development for code search, API calls, load tests, capacity planning and other everyday developer tasks.',
     },
   },
   {
-    path: 'workstation-provisioning',
+    path: 'rigwrench',
     loadComponent: () =>
-      import('./workstation-provisioning-page').then((module) => module.WorkstationProvisioningPage),
-    title: 'Workstation Provisioning | Rogers Soft Tech',
+      import('./rigwrench-page').then((module) => module.RigWrenchPage),
+    title: 'RigWrench | Rogers Soft Tech',
     data: {
       description:
-        'See how Workstation Provisioning checks a new Windows 11 PC, installs and configures its developer tools, verifies the setup, and adapts to a business.',
+        'See how RigWrench checks a new Windows 11 PC, installs and configures its developer tools, verifies the setup, and adapts to a business.',
     },
   },
   {

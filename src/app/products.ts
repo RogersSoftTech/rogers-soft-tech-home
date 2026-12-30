@@ -47,32 +47,32 @@ export const products: readonly Product[] = [
   },
   {
     id: 'dev_tools',
-    name: 'Dev Tools',
+    name: 'DevFlightDeck',
     category: 'Developer Tooling',
     status: 'In Development',
     description:
       'A Windows desktop app that brings a software developer’s everyday tasks into one place. Search code across GitHub and Bitbucket, call and load test APIs, and estimate how much traffic a system can handle.',
     technologies: 'Angular and Electron',
-    url: '/dev-tools',
-    callToAction: 'See examples from Dev Tools',
+    url: '/devflightdeck',
+    callToAction: 'See examples from DevFlightDeck',
     image: {
-      src: '/dev-tools-icon.webp',
-      alt: 'Dev Tools logo with a laptop and a gear',
+      src: '/devflightdeck-icon.webp',
+      alt: 'DevFlightDeck logo with a laptop and a gear',
     },
   },
   {
     id: 'workstation_provisioning',
-    name: 'Workstation Provisioning',
+    name: 'RigWrench',
     category: 'Developer Tooling',
     status: 'Release Candidate',
     description:
       'A desktop app that gets a new Windows 11 PC ready for software development. It checks the PC, installs and configures the tools, then verifies the setup. Businesses can tailor it with their own branding, applications, and roles.',
     technologies: 'Angular, C#, and PowerShell',
-    url: '/workstation-provisioning',
-    callToAction: 'See examples from Workstation Provisioning',
+    url: '/rigwrench',
+    callToAction: 'See examples from RigWrench',
     image: {
-      src: '/workstation-provisioning-icon.webp',
-      alt: 'Workstation Provisioning logo with a desktop monitor, a download arrow, and a check mark',
+      src: '/rigwrench-icon.webp',
+      alt: 'RigWrench logo with a desktop monitor, a download arrow, and a check mark',
     },
   },
 ];
