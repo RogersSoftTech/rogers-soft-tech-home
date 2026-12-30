@@ -51,7 +51,7 @@ export const products: readonly Product[] = [
     category: 'Developer Tooling',
     status: 'In Development',
     description:
-      'A desktop app for the routine work around a codebase: searching repositories, calling and load testing APIs, planning capacity, and inspecting tokens and JSON.',
+      'A Windows desktop app that brings a software developer’s everyday tasks into one place. Search code across GitHub and Bitbucket, call and load test APIs, and estimate how much traffic a system can handle.',
     technologies: 'Angular and Electron',
     image: {
       src: '/dev-tools-icon.webp',
