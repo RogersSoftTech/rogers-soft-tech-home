@@ -2,7 +2,8 @@
   "routes": [
     { "route": "/home", "rewrite": "/index.html" },
     { "route": "/dev-tools", "rewrite": "/dev-tools/index.html" },
-    { "route": "/workstation-provisioning", "rewrite": "/workstation-provisioning/index.html" },
+    { "route": "/rigwrench", "rewrite": "/rigwrench/index.html" },
+    { "route": "/workstation-provisioning", "redirect": "/rigwrench", "statusCode": 301 },
     { "route": "/privacy", "rewrite": "/privacy/index.html" },
     { "route": "/terms", "rewrite": "/terms/index.html" },
     {
