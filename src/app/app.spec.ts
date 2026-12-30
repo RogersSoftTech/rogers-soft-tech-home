@@ -116,8 +116,8 @@ describe('home page', () => {
       ['My Money', 'Coming Soon', 'https://my-money.rogers-soft-tech.com/'],
       ['HestiaLink', 'In Development', undefined],
       ['Dev Tools', 'In Development', undefined],
-      ['MassLottery', undefined, 'https://mass-lottery.rogers-soft-tech.com/'],
       ['Workstation Provisioning', 'Release Candidate', undefined],
+      ['MassLottery', undefined, 'https://mass-lottery.rogers-soft-tech.com/'],
     ]);
     expect(page.querySelector('#labs .product-disclaimer')?.textContent).toContain(
       'not affiliated with the Massachusetts State Lottery',

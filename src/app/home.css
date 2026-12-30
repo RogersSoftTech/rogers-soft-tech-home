@@ -186,9 +186,10 @@ figcaption {
   color: var(--rst-muted);
 }
 
+/* Two across at most, so four applications fill two even rows and a single card is not stretched. */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(300px, 34%)), 1fr));
   gap: 20px;
 }
 

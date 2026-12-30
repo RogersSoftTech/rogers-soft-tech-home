@@ -58,6 +58,19 @@ export const products: readonly Product[] = [
       alt: 'Dev Tools logo with a laptop and a gear',
     },
   },
+  {
+    id: 'workstation_provisioning',
+    name: 'Workstation Provisioning',
+    category: 'Developer Tooling',
+    status: 'Release Candidate',
+    description:
+      'A desktop app that gets a new Windows 11 PC ready for software development. It checks the PC, installs and configures the tools, then verifies the setup. Businesses can tailor it with their own branding, applications, and roles.',
+    technologies: 'Angular, C#, and PowerShell',
+    image: {
+      src: '/workstation-provisioning-icon.webp',
+      alt: 'Workstation Provisioning logo with a desktop monitor, a download arrow, and a check mark',
+    },
+  },
 ];
 
 /** Experiments and recreational projects. */
@@ -76,19 +89,6 @@ export const labs: readonly Product[] = [
     image: {
       src: '/mass-lottery-emblem.webp',
       alt: 'Mass Lottery logo with lottery balls',
-    },
-  },
-  {
-    id: 'workstation_provisioning',
-    name: 'Workstation Provisioning',
-    category: 'Developer Tooling',
-    status: 'Release Candidate',
-    description:
-      'A desktop app that gets a new Windows 11 PC ready for software development. It checks the PC, installs and configures the tools, then verifies the setup. Businesses can tailor it with their own branding, applications, and roles.',
-    technologies: 'Angular, C#, and PowerShell',
-    image: {
-      src: '/workstation-provisioning-icon.webp',
-      alt: 'Workstation Provisioning logo with a desktop monitor, a download arrow, and a check mark',
     },
   },
 ];
