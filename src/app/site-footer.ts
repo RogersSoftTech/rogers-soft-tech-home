@@ -15,7 +15,7 @@ import { AtlasLinks } from './atlas-link';
         </div>
         <nav aria-label="Footer">
           <ul>
-            <li><a [href]="atlas.to('/welcome')">Runbook &amp; Reason</a></li>
+            <li><a [href]="atlas.to('/welcome')">RunbookAtlas</a></li>
             <li><a href="/#products-applications">Products</a></li>
             <li><a href="/#about">About</a></li>
           </ul>

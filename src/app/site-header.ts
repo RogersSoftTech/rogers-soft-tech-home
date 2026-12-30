@@ -24,7 +24,7 @@ import { Theme } from './theme';
           <option value="dark">Dark</option>
         </select>
       </label>
-      <a class="button" [href]="atlas.to('/welcome')" (click)="clicked()">Runbook &amp; Reason</a>
+      <a class="button" [href]="atlas.to('/welcome')" (click)="clicked()">RunbookAtlas</a>
     </header>
   `,
   styles: `
