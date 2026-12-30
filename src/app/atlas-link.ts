@@ -5,7 +5,7 @@ import { DOCUMENT } from '@angular/common';
 export const ATLAS_ORIGIN = 'https://runbook.rogers-soft-tech.com';
 
 /**
- * Links to Runbook & Reason. When a visitor arrives from a tagged campaign link, the same utm_* tags go along, so a
+ * Links to RunbookAtlas. When a visitor arrives from a tagged campaign link, the same utm_* tags go along, so a
  * waitlist signup there can be credited to the post or ad that started the visit here.
  */
 @Injectable({ providedIn: 'root' })

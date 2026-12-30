@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
       <h1>Terms of Use</h1>
       <p class="updated">Last updated December 29, 2026</p>
       <p>
-        These terms cover rogers-soft-tech.com and the public pages of Runbook &amp; Reason, both run
+        These terms cover rogers-soft-tech.com and the public pages of RunbookAtlas, both run
         by Rogers Soft Tech. By using them you accept these terms. If a product has its own terms,
         those apply to that product.
       </p>

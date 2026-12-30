@@ -71,7 +71,7 @@ h1 {
   color: var(--rst-muted);
 }
 
-/* Runbook & Reason: navy in both themes, like its logo. */
+/* RunbookAtlas: navy in both themes, like its logo. */
 .atlas {
   background: var(--rst-navy-900);
   color: var(--rst-silver-100);

@@ -15,7 +15,7 @@ export interface Product {
   };
 }
 
-/** Every product except Runbook & Reason, which has its own section above these on the home page. */
+/** Every product except RunbookAtlas, which has its own section above these on the home page. */
 export const products: readonly Product[] = [
   {
     id: 'my_money',

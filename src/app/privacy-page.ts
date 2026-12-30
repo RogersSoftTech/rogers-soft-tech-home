@@ -12,7 +12,7 @@ import { AtlasLinks } from './atlas-link';
       <p>
         This policy covers rogers-soft-tech.com, run by Rogers Soft Tech. Our products have their
         own policies, including the
-        <a [href]="atlas.to('/privacy')">Runbook &amp; Reason privacy policy</a>. Questions:
+        <a [href]="atlas.to('/privacy')">RunbookAtlas privacy policy</a>. Questions:
         <a href="mailto:support@rogers-soft-tech.com">support&#64;rogers-soft-tech.com</a>.
       </p>
 
@@ -60,7 +60,7 @@ import { AtlasLinks } from './atlas-link';
       <h2>Campaign links</h2>
       <p>
         If you arrive from one of our posts or ads, the address may carry tags that name it, such as
-        "linkedin". Links from here to Runbook &amp; Reason pass those tags along, so we can tell which
+        "linkedin". Links from here to RunbookAtlas pass those tags along, so we can tell which
         posts lead people there. They describe the post, not you.
       </p>
 

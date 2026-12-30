@@ -82,9 +82,9 @@ describe('home page', () => {
   it('leads with the company and its flagship product', async () => {
     const page = await home();
     expect(texts(page, 'h1')).toEqual(['Software Engineering & Education']);
-    expect(texts(page, 'h2')[0]).toBe('Introducing Runbook & Reason');
+    expect(texts(page, 'h2')[0]).toBe('Introducing RunbookAtlas');
     const [explore, products] = page.querySelectorAll<HTMLAnchorElement>('.hero a');
-    expect(explore.textContent).toContain('Explore Runbook & Reason');
+    expect(explore.textContent).toContain('Explore RunbookAtlas');
     expect(explore.href).toBe(`${ATLAS}/welcome`);
     expect(products.getAttribute('href')).toBe('/#products-applications');
     expect(page.querySelector('#products-applications')).not.toBeNull();
@@ -96,8 +96,8 @@ describe('home page', () => {
     await Promise.all(shared.map((fixture) => fixture.whenStable()));
     for (const root of [page, ...shared.map((fixture) => fixture.nativeElement as HTMLElement)]) {
       const alts = [...root.querySelectorAll('img')].map((image) => image.alt);
-      expect([root.textContent, ...alts].join(' ')).not.toMatch(/Engineering\s+Atlas/i);
-      expect(root.textContent).toContain('Runbook & Reason');
+      expect([root.textContent, ...alts].join(' ')).not.toMatch(/Engineering\s+Atlas|Runbook\s+(&|and)\s+Reason/i);
+      expect(root.textContent).toContain('RunbookAtlas');
     }
   });
 
@@ -141,7 +141,7 @@ describe('home page', () => {
     expect(TestBed.inject(Router).url).toBe('/');
   });
 
-  it('passes campaign tags, and nothing else, on to Runbook & Reason', async () => {
+  it('passes campaign tags, and nothing else, on to RunbookAtlas', async () => {
     history.replaceState(null, '', '/?utm_source=linkedin&utm_campaign=engineering_gap&gclid=1');
     const footer = TestBed.createComponent(SiteFooter);
     await footer.whenStable();
