@@ -5,6 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { Analytics, CONSENT_KEY, MEASUREMENT_ID } from './analytics';
 import { App } from './app';
 import { routes } from './app.routes';
+import { DevToolsPage } from './dev-tools-page';
 import { Home } from './home';
 import { PageMetadata, SITE_ORIGIN } from './page-metadata';
 import { SiteFooter } from './site-footer';
@@ -115,7 +116,7 @@ describe('home page', () => {
     ).toEqual([
       ['My Money', 'Coming Soon', 'https://my-money.rogers-soft-tech.com/'],
       ['HestiaLink', 'In Development', undefined],
-      ['Dev Tools', 'In Development', undefined],
+      ['Dev Tools', 'In Development', `${location.origin}/dev-tools`],
       ['Workstation Provisioning', 'Release Candidate', undefined],
       ['MassLottery', undefined, 'https://mass-lottery.rogers-soft-tech.com/'],
     ]);
@@ -150,11 +151,24 @@ describe('home page', () => {
   });
 });
 
+describe('Dev Tools page', () => {
+  it('shows an example picture of each main tool and says the app is not out yet', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/dev-tools', DevToolsPage);
+    const page = harness.routeNativeElement!;
+    expect(texts(page, 'h1')).toEqual(['Dev Tools']);
+    expect(page.querySelector('.status')?.textContent).toContain('In development');
+    const pictures = [...page.querySelectorAll<HTMLImageElement>('.example img')];
+    expect(pictures).toHaveLength(6);
+    expect(pictures.every((picture) => picture.alt && picture.height > 0)).toBe(true);
+  });
+});
+
 describe('page metadata', () => {
   it('gives every page its own title, description and canonical address', async () => {
     TestBed.inject(PageMetadata).start();
     const seen = new Set<string>();
-    for (const path of ['/', '/privacy', '/terms']) {
+    for (const path of ['/', '/dev-tools', '/privacy', '/terms']) {
       await TestBed.inject(Router).navigateByUrl(path);
       const content = (selector: string) =>
         document.head.querySelector(selector)?.getAttribute('content');
@@ -164,7 +178,7 @@ describe('page metadata', () => {
       expect(content('meta[property="og:title"]')).toBe(document.title);
       seen.add(document.title).add(content('meta[name="description"]')!);
     }
-    expect(seen.size).toBe(6);
+    expect(seen.size).toBe(8);
   });
 });
 

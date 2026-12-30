@@ -1,7 +1,7 @@
 # Rogers Soft Tech Home
 
-The company website: the home page at `/`, the Privacy Policy at `/privacy` and
-the Terms of Use at `/terms`. `/home` still works and shows the home page.
+The company website: the home page at `/`, examples from the Dev Tools app at
+`/dev-tools`, the Privacy Policy at `/privacy` and the Terms of Use at `/terms`. `/home` still works and shows the home page.
 
 It introduces Rogers Soft Tech, features Runbook & Reason, lists the other
 products, and describes the founder's professional experience.
@@ -43,6 +43,7 @@ rewrite in `public/staticwebapp.config.json`, and an entry in
 |---|---|
 | Page text and layout | `src/app/home.html`, `home.css` |
 | Products other than Runbook & Reason | `src/app/products.ts` |
+| Dev Tools examples (screens use made-up data only) | `src/app/dev-tools-page.ts`, `dev-tools-page.html` |
 | Hero drawing | `src/app/drawing-sheet.ts` |
 | Titles, descriptions, canonical links, sharing tags | `src/app/app.routes.ts`, `page-metadata.ts`, `src/index.html` |
 | Consent and analytics | `src/app/analytics.ts`, `consent-banner.ts` |
@@ -84,7 +85,7 @@ container is no longer used here.
 |---|---|---|
 | `page_view` | set by Google | each page |
 | `cta_click` | `cta` (`engineering_atlas`, `products`, `free_lesson`), `location` (`header`, `hero`, `featured`) | a main button is used |
-| `product_click` | `product` (`my_money`, `mass_lottery`) | a product link is used |
+| `product_click` | `product` (`my_money`, `dev_tools`, `mass_lottery`) | a product link is used |
 
 Tag links in posts and ads with `utm_source`, `utm_medium`, `utm_campaign`,
 `utm_content` and `utm_term`. Google Analytics reads them, and links from here to
