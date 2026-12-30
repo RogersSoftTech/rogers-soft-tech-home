@@ -1,7 +1,7 @@
 # Rogers Soft Tech Home
 
-The company website: the home page at `/`, examples from the Dev Tools app at
-`/dev-tools`, a RigWrench page at `/rigwrench`, the
+The company website: the home page at `/`, examples from the DevFlightDeck app at
+`/devflightdeck`, a RigWrench page at `/rigwrench`, the
 Privacy Policy at `/privacy` and the Terms of Use at `/terms`. `/home` still works
 and shows the home page.
 
@@ -45,7 +45,7 @@ rewrite in `public/staticwebapp.config.json`, and an entry in
 |---|---|
 | Page text and layout | `src/app/home.html`, `home.css` |
 | Products other than Runbook & Reason | `src/app/products.ts` |
-| Dev Tools examples (screens use made-up data only) | `src/app/dev-tools-page.ts`, `dev-tools-page.html` |
+| DevFlightDeck examples (screens use made-up data only) | `src/app/devflightdeck-page.ts`, `devflightdeck-page.html` |
 | RigWrench page | `src/app/rigwrench-page.*`, screenshots in `public/rigwrench` |
 | Hero drawing | `src/app/drawing-sheet.ts` |
 | Titles, descriptions, canonical links, sharing tags | `src/app/app.routes.ts`, `page-metadata.ts`, `src/index.html` |
@@ -69,6 +69,10 @@ stays only where something depends on it: the product's current web address in
 `src/app/atlas-link.ts`, the `engineering_atlas` analytics value (so reports
 stay continuous), code names such as `AtlasLinks`, and the repository name.
 The new logo is the approved compact badge; never redraw or recolor it.
+
+DevFlightDeck was called Dev Tools until December 2026. The old name stays only in its
+repository name, the `dev_tools` analytics value, and the old address, `/dev-tools`,
+which redirects.
 
 RigWrench was called Workstation Provisioning until December 2026. The old name stays
 only in its repository name, the `workstation_provisioning` analytics value (so reports

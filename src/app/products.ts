@@ -47,17 +47,17 @@ export const products: readonly Product[] = [
   },
   {
     id: 'dev_tools',
-    name: 'Dev Tools',
+    name: 'DevFlightDeck',
     category: 'Developer Tooling',
     status: 'In Development',
     description:
       'A Windows desktop app that brings a software developer’s everyday tasks into one place. Search code across GitHub and Bitbucket, call and load test APIs, and estimate how much traffic a system can handle.',
     technologies: 'Angular and Electron',
-    url: '/dev-tools',
-    callToAction: 'See examples from Dev Tools',
+    url: '/devflightdeck',
+    callToAction: 'See examples from DevFlightDeck',
     image: {
-      src: '/dev-tools-icon.webp',
-      alt: 'Dev Tools logo with a laptop and a gear',
+      src: '/devflightdeck-icon.webp',
+      alt: 'DevFlightDeck logo with a laptop and a gear',
     },
   },
   {
