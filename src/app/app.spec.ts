@@ -87,6 +87,8 @@ describe('home page', () => {
     expect(explore.textContent).toContain('Explore RunbookAtlas');
     expect(explore.href).toBe(`${ATLAS}/welcome`);
     expect(products.getAttribute('href')).toBe('/#products-applications');
+    const featured = [...page.querySelectorAll('.atlas a')].map((link) => link.textContent?.trim());
+    expect(featured).toEqual(['Read a free lesson']);
     expect(page.querySelector('#products-applications')).not.toBeNull();
   });
 
