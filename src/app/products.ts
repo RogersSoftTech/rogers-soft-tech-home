@@ -84,8 +84,8 @@ export const labs: readonly Product[] = [
     category: 'Developer Tooling',
     status: 'Release Candidate',
     description:
-      'Repeatable, configuration-driven setup of Windows 11 engineering workstations: IDEs, SDKs, WSL, Docker services, and AI tools, with verification and restart recovery.',
-    technologies: 'PowerShell and Docker',
+      'A desktop app that gets a new Windows 11 PC ready for software development. It checks the PC, installs and configures the tools, then verifies the setup. Businesses can tailor it with their own branding, applications, and roles.',
+    technologies: 'Angular, C#, and PowerShell',
     image: {
       src: '/workstation-provisioning-icon.webp',
       alt: 'Workstation Provisioning logo with a desktop monitor, a download arrow, and a check mark',
