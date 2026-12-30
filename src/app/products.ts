@@ -56,8 +56,8 @@ export const products: readonly Product[] = [
     url: '/devflightdeck',
     callToAction: 'See examples from DevFlightDeck',
     image: {
-      src: '/devflightdeck-icon.webp',
-      alt: 'DevFlightDeck logo with a laptop and a gear',
+      src: '/devflightdeck-logo-mark.webp',
+      alt: 'DevFlightDeck logo with an aircraft cockpit',
     },
   },
   {
