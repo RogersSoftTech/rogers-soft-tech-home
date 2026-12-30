@@ -4,7 +4,7 @@ export interface Product {
   category: string;
   description: string;
   technologies: string;
-  /** Omit for a description-only card, such as a private project. */
+  /** The product's site, or its page here. Omit for a description-only card, such as a private project. */
   url?: string;
   callToAction?: string;
   status?: string;
@@ -66,6 +66,8 @@ export const products: readonly Product[] = [
     description:
       'A desktop app that gets a new Windows 11 PC ready for software development. It checks the PC, installs and configures the tools, then verifies the setup. Businesses can tailor it with their own branding, applications, and roles.',
     technologies: 'Angular, C#, and PowerShell',
+    url: '/workstation-provisioning',
+    callToAction: 'See Workstation Provisioning',
     image: {
       src: '/workstation-provisioning-icon.webp',
       alt: 'Workstation Provisioning logo with a desktop monitor, a download arrow, and a check mark',

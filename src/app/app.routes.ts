@@ -12,6 +12,16 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'workstation-provisioning',
+    loadComponent: () =>
+      import('./workstation-provisioning-page').then((module) => module.WorkstationProvisioningPage),
+    title: 'Workstation Provisioning | Rogers Soft Tech',
+    data: {
+      description:
+        'See how Workstation Provisioning checks a new Windows 11 PC, installs and configures its developer tools, verifies the setup, and adapts to a business.',
+    },
+  },
+  {
     path: 'privacy',
     loadComponent: () => import('./privacy-page').then((module) => module.PrivacyPage),
     title: 'Privacy Policy | Rogers Soft Tech',

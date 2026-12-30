@@ -1,0 +1,151 @@
+:host {
+  display: block;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-right: 24px;
+  padding-left: 24px;
+}
+
+.block {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.band {
+  border-block: 1px solid var(--rst-line);
+  background: var(--rst-sidebar);
+}
+
+h1,
+h2 {
+  margin: 0 0 16px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: clamp(38px, 5.4vw, 70px);
+}
+
+h2 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+p {
+  max-width: 65ch;
+  margin: 0 0 16px;
+  line-height: 1.65;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 48px 64px;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 24px;
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+}
+
+.lead {
+  color: var(--rst-muted);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.55;
+}
+
+.intro {
+  margin-bottom: 32px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 64px;
+}
+
+/* The headings and text share rows, so both screenshots start at the same height. */
+.pair section {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.pair app-screenshot {
+  max-width: 480px;
+  margin-top: 16px;
+}
+
+dl {
+  margin: 0;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 70ch);
+  gap: 4px 32px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rst-line);
+}
+
+dt {
+  font-family: var(--rst-font-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.note {
+  margin: 16px 0 0;
+  color: var(--rst-muted);
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .pair,
+  dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero img {
+    max-width: 300px;
+  }
+
+  .block {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+}
+
+@media (max-width: 620px) {
+  .wrap {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .actions .button {
+    flex: 1 1 100%;
+  }
+}

@@ -9,6 +9,7 @@ import { Home } from './home';
 import { PageMetadata, SITE_ORIGIN } from './page-metadata';
 import { SiteFooter } from './site-footer';
 import { SiteHeader } from './site-header';
+import { WorkstationProvisioningPage } from './workstation-provisioning-page';
 
 const ATLAS = 'https://runbook.rogers-soft-tech.com';
 const texts = (root: Element, selector: string) =>
@@ -116,7 +117,7 @@ describe('home page', () => {
       ['My Money', 'Coming Soon', 'https://my-money.rogers-soft-tech.com/'],
       ['HestiaLink', 'In Development', undefined],
       ['Dev Tools', 'In Development', undefined],
-      ['Workstation Provisioning', 'Release Candidate', undefined],
+      ['Workstation Provisioning', 'Release Candidate', `${location.origin}/workstation-provisioning`],
       ['MassLottery', undefined, 'https://mass-lottery.rogers-soft-tech.com/'],
     ]);
     expect(page.querySelector('#labs .product-disclaimer')?.textContent).toContain(
@@ -150,11 +151,25 @@ describe('home page', () => {
   });
 });
 
+describe('Workstation Provisioning page', () => {
+  it('shows described screenshots in both themes and does not offer a download', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/workstation-provisioning', WorkstationProvisioningPage);
+    const page = harness.routeNativeElement!;
+    expect(texts(page, 'h1')).toEqual(['Workstation Provisioning']);
+    const shots = [...page.querySelectorAll<HTMLImageElement>('app-screenshot img')];
+    expect(shots).toHaveLength(8);
+    expect(shots.every((shot) => shot.alt.length > 0)).toBe(true);
+    expect(page.textContent).toContain('not available to download yet');
+    expect(page.querySelector('a[href$=".msi"], a[download]')).toBeNull();
+  });
+});
+
 describe('page metadata', () => {
   it('gives every page its own title, description and canonical address', async () => {
     TestBed.inject(PageMetadata).start();
     const seen = new Set<string>();
-    for (const path of ['/', '/privacy', '/terms']) {
+    for (const path of ['/', '/workstation-provisioning', '/privacy', '/terms']) {
       await TestBed.inject(Router).navigateByUrl(path);
       const content = (selector: string) =>
         document.head.querySelector(selector)?.getAttribute('content');
@@ -164,7 +179,7 @@ describe('page metadata', () => {
       expect(content('meta[property="og:title"]')).toBe(document.title);
       seen.add(document.title).add(content('meta[name="description"]')!);
     }
-    expect(seen.size).toBe(6);
+    expect(seen.size).toBe(8);
   });
 });
 

@@ -1,6 +1,7 @@
 {
   "routes": [
     { "route": "/home", "rewrite": "/index.html" },
+    { "route": "/workstation-provisioning", "rewrite": "/workstation-provisioning/index.html" },
     { "route": "/privacy", "rewrite": "/privacy/index.html" },
     { "route": "/terms", "rewrite": "/terms/index.html" },
     {
