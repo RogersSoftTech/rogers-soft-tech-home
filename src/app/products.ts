@@ -71,8 +71,8 @@ export const products: readonly Product[] = [
     url: '/rigwrench',
     callToAction: 'See examples from RigWrench',
     image: {
-      src: '/rigwrench-icon.webp',
-      alt: 'RigWrench logo with a desktop monitor, a download arrow, and a check mark',
+      src: '/rigwrench-logo-mark.webp',
+      alt: 'RigWrench logo with a wrench across a desktop monitor that shows a checklist',
     },
   },
 ];
