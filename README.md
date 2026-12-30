@@ -1,7 +1,7 @@
 # Rogers Soft Tech Home
 
-The company website: the home page at `/`, examples from the Dev Tools app at
-`/dev-tools`, a Workstation Provisioning page at `/workstation-provisioning`, the
+The company website: the home page at `/`, examples from the DevFlightDeck app at
+`/devflightdeck`, a RigWrench page at `/rigwrench`, the
 Privacy Policy at `/privacy` and the Terms of Use at `/terms`. `/home` still works
 and shows the home page.
 
@@ -45,8 +45,8 @@ rewrite in `public/staticwebapp.config.json`, and an entry in
 |---|---|
 | Page text and layout | `src/app/home.html`, `home.css` |
 | Products other than RunbookAtlas | `src/app/products.ts` |
-| Dev Tools examples (screens use made-up data only) | `src/app/dev-tools-page.ts`, `dev-tools-page.html` |
-| Workstation Provisioning page | `src/app/workstation-provisioning-page.*`, screenshots in `public/workstation-provisioning` |
+| DevFlightDeck examples (screens use made-up data only) | `src/app/devflightdeck-page.ts`, `devflightdeck-page.html` |
+| RigWrench page | `src/app/rigwrench-page.*`, screenshots in `public/rigwrench` |
 | Hero drawing | `src/app/drawing-sheet.ts` |
 | Titles, descriptions, canonical links, sharing tags | `src/app/app.routes.ts`, `page-metadata.ts`, `src/index.html` |
 | Consent and analytics | `src/app/analytics.ts`, `consent-banner.ts` |
@@ -71,13 +71,21 @@ such as `AtlasLinks`.
 The picture beside the name is the approved app icon artwork cropped to a circle,
 until a RunbookAtlas logo is supplied; never redraw or recolor it.
 
+DevFlightDeck was called Dev Tools until December 2026. The old name stays only in its
+repository name, the `dev_tools` analytics value, and the old address, `/dev-tools`,
+which redirects.
+
+RigWrench was called Workstation Provisioning until December 2026. The old name stays
+only in its repository name, the `workstation_provisioning` analytics value (so reports
+stay continuous), and the old address, `/workstation-provisioning`, which redirects.
+
 ## Add a product
 
 Add an entry to `products` or `labs` in `src/app/products.ts`. Use Labs for
 experimental or recreational applications. Entries can include a status, a
 disclaimer and an image from `public/`. Leave out `url` for a private project.
 
-The Workstation Provisioning screenshots show the real app with sample data, in
+The RigWrench screenshots show the real app with sample data, in
 light and dark. Take new ones when the app's screens change, and never show a real
 computer name, email address or folder. A `-phone` picture replaces the wide one on
 small screens.

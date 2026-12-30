@@ -3,12 +3,12 @@ import { AppScreenshot, type Screenshot } from './app-screenshot';
 
 /** Examples of what the app contains. The screenshots are the real app with sample data; README.md says how to update them. */
 @Component({
-  selector: 'app-workstation-provisioning-page',
-  templateUrl: './workstation-provisioning-page.html',
-  styleUrl: './workstation-provisioning-page.css',
+  selector: 'app-rigwrench-page',
+  templateUrl: './rigwrench-page.html',
+  styleUrl: './rigwrench-page.css',
   imports: [AppScreenshot],
 })
-export class WorkstationProvisioningPage {
+export class RigWrenchPage {
   protected readonly install: Screenshot = {
     name: 'install',
     alt: 'The app installing Docker Desktop. Its six setup steps are listed, and 20 of 35 application tiles are lit as ready.',
