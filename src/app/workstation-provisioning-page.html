@@ -1,0 +1,93 @@
+<section class="hero wrap" aria-labelledby="page-title">
+  <div>
+    <h1 id="page-title">Workstation Provisioning</h1>
+    <p class="lead">
+      A desktop app that gets a new Windows 11 PC ready for software development. It checks the PC,
+      installs and configures the tools, then verifies that they work.
+    </p>
+    <p class="status">
+      <strong>Release Candidate.</strong> It is still being tested, so it is not available to
+      download yet.
+    </p>
+  </div>
+  <img
+    src="/workstation-provisioning/emblem.webp"
+    alt="Workstation Provisioning emblem: Install. Configure. Verify."
+    width="840"
+    height="840"
+  />
+</section>
+
+<section class="wrap block" aria-labelledby="install-title">
+  <div class="intro">
+    <h2 id="install-title">Watch the PC come together</h2>
+    <p>
+      Every application is a tile that lights up when it is ready. The app installs only what is
+      missing, one application at a time, and shows what it is working on.
+    </p>
+  </div>
+  <app-screenshot [shot]="install" />
+</section>
+
+<div class="band">
+  <div class="wrap block pair">
+    <section aria-labelledby="check-title">
+      <h2 id="check-title">It checks before it changes anything</h2>
+      <p>
+        The first step looks at Windows, memory, disk space and virtualization, and finds the
+        applications you already have. You can also preview the whole setup without installing.
+      </p>
+      <app-screenshot [shot]="check" />
+    </section>
+    <section aria-labelledby="verify-title">
+      <h2 id="verify-title">It proves the tools work</h2>
+      <p>
+        The last step runs the developer tools instead of assuming that they installed correctly.
+        Then it lists what only you can do, such as signing in.
+      </p>
+      <app-screenshot [shot]="verify" />
+    </section>
+  </div>
+</div>
+
+<section class="wrap block" aria-labelledby="inventory-title">
+  <div class="intro">
+    <h2 id="inventory-title">What it can install</h2>
+    <p>Choose a full or minimal setup, and leave out anything you don't need.</p>
+  </div>
+  <dl>
+    @for (group of inventory; track group.name) {
+      <div>
+        <dt>{{ group.name }}</dt>
+        <dd>{{ group.applications }}</dd>
+      </div>
+    }
+  </dl>
+  <p class="note">
+    Each product keeps its own license terms, and some need a paid plan. Product names belong to
+    their owners.
+  </p>
+</section>
+
+<div class="band">
+  <section class="wrap block" aria-labelledby="company-title">
+    <div class="intro">
+      <h2 id="company-title">A business can make it its own</h2>
+      <p>
+        A company pack adds a business's name, logo, colors and support contact. It also sets the
+        applications for each role, and which ones are required. This example is a made-up
+        accounting company.
+      </p>
+    </div>
+    <app-screenshot [shot]="company" />
+    <p class="note">All the screenshots on this page show the app with sample data.</p>
+    <div class="actions">
+      <a
+        class="button"
+        href="mailto:support@rogers-soft-tech.com?subject=Workstation%20Provisioning"
+        >Ask about Workstation Provisioning</a
+      >
+      <a class="button quiet" href="/#products-applications">See our other products</a>
+    </div>
+  </section>
+</div>
