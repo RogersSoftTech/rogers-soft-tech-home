@@ -194,6 +194,7 @@ figcaption {
 }
 
 .product-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -238,6 +239,17 @@ figcaption {
 .product-card a {
   padding: 8px 0;
   font-weight: 600;
+}
+
+/* The link covers its card, so a click anywhere on the card opens it. */
+.product-card a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.product-card:has(a):hover {
+  border-color: var(--rst-accent);
 }
 
 /* About */

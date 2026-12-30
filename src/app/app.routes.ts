@@ -12,6 +12,15 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'dev-tools',
+    loadComponent: () => import('./dev-tools-page').then((module) => module.DevToolsPage),
+    title: 'Dev Tools | Rogers Soft Tech',
+    data: {
+      description:
+        'See examples from Dev Tools, a Windows desktop app in development for code search, API calls, load tests, capacity planning and other everyday developer tasks.',
+    },
+  },
+  {
     path: 'privacy',
     loadComponent: () => import('./privacy-page').then((module) => module.PrivacyPage),
     title: 'Privacy Policy | Rogers Soft Tech',

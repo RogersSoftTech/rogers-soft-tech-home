@@ -1,0 +1,168 @@
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px 88px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(40px, 5.4vw, 64px);
+}
+
+h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+section + section {
+  margin-top: 88px;
+}
+
+.back {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 600;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.title img {
+  flex: none;
+  border-radius: 50%;
+}
+
+.status {
+  margin-top: 10px;
+  color: var(--rst-accent);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lead {
+  max-width: 62ch;
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.55;
+}
+
+.note {
+  max-width: 70ch;
+  margin-top: 12px;
+  color: var(--rst-muted);
+}
+
+.shot {
+  display: block;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rst-silver-edge);
+  border-radius: 8px;
+}
+
+.intro .shot {
+  margin-top: 40px;
+}
+
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 20px 56px;
+  align-items: start;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rst-line);
+}
+
+.groups {
+  columns: 3;
+  column-gap: 48px;
+  margin-top: 32px;
+}
+
+.groups > div {
+  margin-bottom: 32px;
+  break-inside: avoid;
+}
+
+.groups h3 {
+  font-size: 20px;
+}
+
+dl {
+  margin: 0;
+}
+
+dt {
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+dd {
+  margin: 2px 0 0;
+  color: var(--rst-muted);
+  line-height: 1.5;
+}
+
+.contact {
+  padding-top: 24px;
+  border-top: 1px solid var(--rst-line);
+}
+
+@media (max-width: 900px) {
+  .example {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .groups {
+    columns: 2;
+  }
+
+  section + section {
+    margin-top: 60px;
+  }
+}
+
+@media (max-width: 620px) {
+  .wrap {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .title {
+    gap: 16px;
+  }
+
+  .title img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .groups {
+    columns: 1;
+  }
+}

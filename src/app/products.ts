@@ -53,6 +53,8 @@ export const products: readonly Product[] = [
     description:
       'A Windows desktop app that brings a software developer’s everyday tasks into one place. Search code across GitHub and Bitbucket, call and load test APIs, and estimate how much traffic a system can handle.',
     technologies: 'Angular and Electron',
+    url: '/dev-tools',
+    callToAction: 'See examples from Dev Tools',
     image: {
       src: '/dev-tools-icon.webp',
       alt: 'Dev Tools logo with a laptop and a gear',
