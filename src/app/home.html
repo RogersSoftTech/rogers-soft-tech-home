@@ -6,10 +6,7 @@
       design, build, and advance.
     </p>
     <div class="actions">
-      <a class="button" [href]="atlas.to('/welcome')" (click)="cta('engineering_atlas', 'hero')"
-        >Explore RunbookAtlas</a
-      >
-      <a class="button quiet" href="/#products-applications" (click)="cta('products', 'hero')"
+      <a class="button" href="/#products-applications" (click)="cta('products', 'hero')"
         >Explore Our Products</a
       >
     </div>
@@ -40,8 +37,11 @@
           <li><strong>Advance</strong> your technical judgment and communication.</li>
         </ul>
         <div class="actions">
+          <a class="button" [href]="atlas.to('/welcome')" (click)="cta('engineering_atlas', 'featured')"
+            >See RunbookAtlas</a
+          >
           <a
-            class="button"
+            class="button quiet"
             [href]="atlas.to('/samples/big-o')"
             (click)="cta('free_lesson', 'featured')"
             >Read a free lesson</a

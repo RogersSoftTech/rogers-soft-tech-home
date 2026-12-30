@@ -83,12 +83,12 @@ describe('home page', () => {
     const page = await home();
     expect(texts(page, 'h1')).toEqual(['Software Engineering & Education']);
     expect(texts(page, 'h2')[0]).toBe('Introducing RunbookAtlas');
-    const [explore, products] = page.querySelectorAll<HTMLAnchorElement>('.hero a');
-    expect(explore.textContent).toContain('Explore RunbookAtlas');
-    expect(explore.href).toBe(`${ATLAS}/welcome`);
+    const [products, ...others] = page.querySelectorAll<HTMLAnchorElement>('.hero a');
     expect(products.getAttribute('href')).toBe('/#products-applications');
-    const featured = [...page.querySelectorAll('.atlas a')].map((link) => link.textContent?.trim());
-    expect(featured).toEqual(['Read a free lesson']);
+    expect(others).toEqual([]);
+    const see = page.querySelector<HTMLAnchorElement>('.atlas a')!;
+    expect(see.textContent).toContain('See RunbookAtlas');
+    expect(see.href).toBe(`${ATLAS}/welcome`);
     expect(page.querySelector('#products-applications')).not.toBeNull();
   });
 
