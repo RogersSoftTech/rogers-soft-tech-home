@@ -130,7 +130,7 @@ describe('home page', () => {
 
   it('introduces the founder with the existing details', async () => {
     const about = (await home()).querySelector('#about')!;
-    expect(about.textContent).toContain('nearly 20 years');
+    expect(about.textContent).toContain('since 2007');
     expect(texts(about, '.about-highlights strong')).toEqual(['~400', '~1.6M', '9+ years']);
     expect(about.querySelector('a[href*="linkedin.com"]')).not.toBeNull();
     expect(about.textContent).toContain('Staff Sergeant (E-5)');
