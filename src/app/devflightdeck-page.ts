@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ProductPlans, type Plan } from './product-plans';
 
 /**
  * Examples of the DevFlightDeck app. The pictures are its real screens with made-up data: never use a real company's
@@ -8,8 +9,34 @@ import { Component } from '@angular/core';
   selector: 'app-devflightdeck-page',
   templateUrl: './devflightdeck-page.html',
   styleUrl: './devflightdeck-page.css',
+  imports: [ProductPlans],
 })
 export class DevFlightDeckPage {
+  protected readonly plans: readonly Plan[] = [
+    {
+      name: 'Free',
+      price: '$0',
+      terms: 'No account needed',
+      features: [
+        'JWT Decoder, JSON Compare, and Converters',
+        'Capacity Planner',
+        'Kill Process, Remote Desktop, SSH Connect, and shortcuts to Windows settings',
+      ],
+    },
+    {
+      name: 'Pro',
+      price: '$39',
+      terms: 'One payment, with a year of updates. Teams of 3 or more: $29 a person.',
+      features: [
+        'Everything in Free',
+        'Code search across GitHub and Bitbucket, with package versions',
+        'API requests, access tokens, and load tests',
+        'Repo Git Actions',
+        'Server and admin account tools, with saved passwords',
+      ],
+    },
+  ];
+
   protected readonly examples = [
     {
       title: 'Find who still uses an old package',

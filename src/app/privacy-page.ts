@@ -8,7 +8,7 @@ import { AtlasLinks } from './atlas-link';
   template: `
     <article class="legal">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated December 29, 2026</p>
+      <p class="updated">Last updated December 31, 2026</p>
       <p>
         This policy covers rogers-soft-tech.com, run by Rogers Soft Tech. Our products have their
         own policies, including the
@@ -66,8 +66,8 @@ import { AtlasLinks } from './atlas-link';
 
       <h2>Email</h2>
       <p>
-        If you write to us, we use your address and message to reply. Ask us to delete them at any
-        time.
+        If you write to us, we use your address and message to reply. If you ask to hear when a
+        product is ready, we also use your address to tell you. Ask us to delete them at any time.
       </p>
 
       <h2>Hosting</h2>
