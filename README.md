@@ -46,6 +46,8 @@ rewrite in `public/staticwebapp.config.json`, and an entry in
 | Page text and layout | `src/app/home.html`, `home.css` |
 | Products other than RunbookAtlas | `src/app/products.ts` |
 | DevFlightDeck examples (screens use made-up data only) | `src/app/devflightdeck-page.ts`, `devflightdeck-page.html` |
+| DevFlightDeck demo at `/devflightdeck/demo/` | `src/demo` in the private dev-flight-deck repository. The deployment downloads the published build, so it isn't there when you run this site locally |
+| RigWrench click-through guide | `src/app/rigwrench-guide.ts`. `tools/rigwrench-guide.mjs` takes its pictures |
 | RigWrench page | `src/app/rigwrench-page.*`, screenshots in `public/rigwrench` |
 | Planned prices on both product pages | `plans` in each page's `.ts` file, drawn by `src/app/product-plans.ts` |
 | Hero drawing | `src/app/drawing-sheet.ts` |
@@ -89,7 +91,8 @@ disclaimer and an image from `public/`. Leave out `url` for a private project.
 The RigWrench screenshots show the real app with sample data, in
 light and dark. Take new ones when the app's screens change, and never show a real
 computer name, email address or folder. A `-phone` picture replaces the wide one on
-small screens.
+small screens. The click-through guide has its own: run
+`node tools/rigwrench-guide.mjs <folder of a rig-wrench checkout>` and look at the results.
 
 ## Analytics and campaign links
 
@@ -102,7 +105,7 @@ container is no longer used here.
 | Event | Parameters | When |
 |---|---|---|
 | `page_view` | set by Google | each page |
-| `cta_click` | `cta` (`engineering_atlas`, `products`, `free_lesson`, `dev_tools_interest`, `workstation_provisioning_interest`), `location` (`header`, `hero`, `featured`, `plans`) | a main button is used |
+| `cta_click` | `cta` (`engineering_atlas`, `products`, `free_lesson`, `dev_tools_interest`, `workstation_provisioning_interest`, `dev_tools_demo`, `dev_tools_download`), `location` (`header`, `hero`, `featured`, `plans`, `intro`) | a main button is used |
 | `product_click` | `product` (`my_money`, `dev_tools`, `workstation_provisioning`, `mass_lottery`) | a product link is used |
 
 Tag links in posts and ads with `utm_source`, `utm_medium`, `utm_campaign`,
