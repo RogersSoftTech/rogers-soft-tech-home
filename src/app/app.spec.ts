@@ -181,6 +181,22 @@ describe('RigWrench page', () => {
   });
 });
 
+describe('planned prices', () => {
+  it.each([
+    ['/devflightdeck', 'DevFlightDeck', '$39'],
+    ['/rigwrench', 'RigWrench', '$249 a year'],
+  ])('shows the plans at %s without selling them', async (path, name, price) => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(path);
+    const plans = harness.routeNativeElement!.querySelector('app-product-plans')!;
+    expect(texts(plans, '.price')).toEqual(['$0', price]);
+    expect(plans.textContent).toContain('Prices and plans may change');
+    const mail = new URL(plans.querySelector<HTMLAnchorElement>('a.button')!.href);
+    expect(mail.pathname).toBe('support@rogers-soft-tech.com');
+    expect(mail.searchParams.get('subject')).toBe(`Tell me when ${name} is ready`);
+  });
+});
+
 describe('page metadata', () => {
   it('gives every page its own title, description and canonical address', async () => {
     TestBed.inject(PageMetadata).start();

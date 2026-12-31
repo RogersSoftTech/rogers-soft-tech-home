@@ -1,14 +1,39 @@
 import { Component } from '@angular/core';
 import { AppScreenshot, type Screenshot } from './app-screenshot';
+import { ProductPlans, type Plan } from './product-plans';
 
 /** Examples of what the app contains. The screenshots are the real app with sample data; README.md says how to update them. */
 @Component({
   selector: 'app-rigwrench-page',
   templateUrl: './rigwrench-page.html',
   styleUrl: './rigwrench-page.css',
-  imports: [AppScreenshot],
+  imports: [AppScreenshot, ProductPlans],
 })
 export class RigWrenchPage {
+  protected readonly plans: readonly Plan[] = [
+    {
+      name: 'Free',
+      price: '$0',
+      terms: 'For setting up your own PC',
+      features: [
+        'Checks, installs, configures, and verifies',
+        'The built-in full and minimal setups',
+        'Preview every change before it is made',
+      ],
+    },
+    {
+      name: 'Business',
+      price: '$249 a year',
+      terms: 'For up to 25 PCs. Up to 100 PCs: $599 a year.',
+      features: [
+        'Everything in Free',
+        'Company packs with your branding, applications, and roles',
+        'Silent installation on many PCs',
+        'Support by email',
+      ],
+    },
+  ];
+
   protected readonly install: Screenshot = {
     name: 'install',
     alt: 'The app installing Docker Desktop. Its six setup steps are listed, and 20 of 35 application tiles are lit as ready.',

@@ -47,6 +47,7 @@ rewrite in `public/staticwebapp.config.json`, and an entry in
 | Products other than RunbookAtlas | `src/app/products.ts` |
 | DevFlightDeck examples (screens use made-up data only) | `src/app/devflightdeck-page.ts`, `devflightdeck-page.html` |
 | RigWrench page | `src/app/rigwrench-page.*`, screenshots in `public/rigwrench` |
+| Planned prices on both product pages | `plans` in each page's `.ts` file, drawn by `src/app/product-plans.ts` |
 | Hero drawing | `src/app/drawing-sheet.ts` |
 | Titles, descriptions, canonical links, sharing tags | `src/app/app.routes.ts`, `page-metadata.ts`, `src/index.html` |
 | Consent and analytics | `src/app/analytics.ts`, `consent-banner.ts` |
@@ -101,7 +102,7 @@ container is no longer used here.
 | Event | Parameters | When |
 |---|---|---|
 | `page_view` | set by Google | each page |
-| `cta_click` | `cta` (`engineering_atlas`, `products`, `free_lesson`), `location` (`header`, `hero`, `featured`) | a main button is used |
+| `cta_click` | `cta` (`engineering_atlas`, `products`, `free_lesson`, `dev_tools_interest`, `workstation_provisioning_interest`), `location` (`header`, `hero`, `featured`, `plans`) | a main button is used |
 | `product_click` | `product` (`my_money`, `dev_tools`, `workstation_provisioning`, `mass_lottery`) | a product link is used |
 
 Tag links in posts and ads with `utm_source`, `utm_medium`, `utm_campaign`,
