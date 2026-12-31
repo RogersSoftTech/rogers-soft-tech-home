@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Analytics } from './analytics';
 import { ProductPlans, type Plan } from './product-plans';
 
 /**
@@ -12,6 +13,15 @@ import { ProductPlans, type Plan } from './product-plans';
   imports: [ProductPlans],
 })
 export class DevFlightDeckPage {
+  private readonly analytics = inject(Analytics);
+  /** The app's build publishes its newest installer under this fixed name. */
+  protected readonly downloadUrl =
+    'https://github.com/RogersSoftTech/downloads/releases/download/devflightdeck/DevFlightDeck-Setup.exe';
+
+  protected count(action: 'demo' | 'download'): void {
+    this.analytics.event('cta_click', { cta: `dev_tools_${action}`, location: 'intro' });
+  }
+
   protected readonly plans: readonly Plan[] = [
     {
       name: 'Free',
@@ -116,7 +126,10 @@ export class DevFlightDeckPage {
       name: 'System',
       tools: [
         { name: 'Kill Process', text: 'Stops whatever is using a local port.' },
-        { name: 'IIS App Pool Check', text: 'Shows whether app pools are running on your servers.' },
+        {
+          name: 'IIS App Pool Check',
+          text: 'Shows whether app pools are running on your servers.',
+        },
         { name: 'Run As Admin Account', text: 'Starts a program under another account.' },
         { name: 'SSH Connect', text: 'Opens a terminal connected to a saved server.' },
       ],

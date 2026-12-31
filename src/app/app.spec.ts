@@ -10,6 +10,7 @@ import { Home } from './home';
 import { PageMetadata, SITE_ORIGIN } from './page-metadata';
 import { SiteFooter } from './site-footer';
 import { SiteHeader } from './site-header';
+import { RigWrenchGuide } from './rigwrench-guide';
 import { RigWrenchPage } from './rigwrench-page';
 
 const ATLAS = 'https://runbook-atlas.rogers-soft-tech.com';
@@ -26,7 +27,10 @@ describe('theme selection', () => {
 
   beforeEach(() => {
     media = Object.assign(new EventTarget(), { matches: true });
-    vi.stubGlobal('matchMedia', vi.fn(() => media));
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => media),
+    );
   });
 
   afterEach(() => {
@@ -98,7 +102,9 @@ describe('home page', () => {
     await Promise.all(shared.map((fixture) => fixture.whenStable()));
     for (const root of [page, ...shared.map((fixture) => fixture.nativeElement as HTMLElement)]) {
       const alts = [...root.querySelectorAll('img')].map((image) => image.alt);
-      expect([root.textContent, ...alts].join(' ')).not.toMatch(/Engineering\s+Atlas|Runbook\s+(&|and)\s+Reason/i);
+      expect([root.textContent, ...alts].join(' ')).not.toMatch(
+        /Engineering\s+Atlas|Runbook\s+(&|and)\s+Reason/i,
+      );
       expect(root.textContent).toContain('RunbookAtlas');
     }
   });
@@ -155,12 +161,19 @@ describe('home page', () => {
 });
 
 describe('DevFlightDeck page', () => {
-  it('shows an example picture of each main tool and says the app is not out yet', async () => {
+  it('offers the demo and the download, and shows a picture of each main tool', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/devflightdeck', DevFlightDeckPage);
     const page = harness.routeNativeElement!;
     expect(texts(page, 'h1')).toEqual(['DevFlightDeck']);
     expect(page.querySelector('.status')?.textContent).toContain('In development');
+    const links = [...page.querySelectorAll<HTMLAnchorElement>('.actions a')].map(
+      (link) => link.href,
+    );
+    expect(links).toEqual([
+      `${location.origin}/devflightdeck/demo/`,
+      expect.stringMatching(/\/downloads\/.*\/DevFlightDeck-Setup\.exe$/),
+    ]);
     const pictures = [...page.querySelectorAll<HTMLImageElement>('.example img')];
     expect(pictures).toHaveLength(6);
     expect(pictures.every((picture) => picture.alt && picture.height > 0)).toBe(true);
@@ -178,6 +191,26 @@ describe('RigWrench page', () => {
     expect(shots.every((shot) => shot.alt.length > 0)).toBe(true);
     expect(page.textContent).toContain('not available to download yet');
     expect(page.querySelector('a[href$=".msi"], a[download]')).toBeNull();
+  });
+});
+
+describe('RigWrench guide', () => {
+  it('goes from the first screen to the last by selecting the highlighted part', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const fixture = TestBed.createComponent(RigWrenchGuide);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const seen = new Set<string>();
+    for (let spot; (spot = page.querySelector<HTMLElement>('.spot'));) {
+      expect(spot.getAttribute('aria-label')).toBeTruthy();
+      expect(spot.style.getPropertyValue('--phone-top')).toMatch(/%$/);
+      seen.add(page.querySelector('img')!.src);
+      spot.click();
+      await fixture.whenStable();
+    }
+    expect(seen.size).toBe(8);
+    expect(texts(page, '.count')).toEqual(['Step 9 of 9']);
+    vi.unstubAllGlobals();
   });
 });
 

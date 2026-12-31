@@ -17,7 +17,7 @@ export const routes: Routes = [
     title: 'DevFlightDeck | Rogers Soft Tech',
     data: {
       description:
-        'See examples from DevFlightDeck, a Windows desktop app in development for code search, API calls, load tests, capacity planning and other everyday developer tasks.',
+        'Try a live demo of DevFlightDeck, a Windows desktop app in development for code search, API calls, load tests, capacity planning and other everyday developer tasks.',
     },
   },
   {

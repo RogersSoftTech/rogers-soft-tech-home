@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RigWrenchGuide } from './rigwrench-guide';
 import { AppScreenshot, type Screenshot } from './app-screenshot';
 import { ProductPlans, type Plan } from './product-plans';
 
@@ -7,7 +8,7 @@ import { ProductPlans, type Plan } from './product-plans';
   selector: 'app-rigwrench-page',
   templateUrl: './rigwrench-page.html',
   styleUrl: './rigwrench-page.css',
-  imports: [AppScreenshot, ProductPlans],
+  imports: [RigWrenchGuide, AppScreenshot, ProductPlans],
 })
 export class RigWrenchPage {
   protected readonly plans: readonly Plan[] = [

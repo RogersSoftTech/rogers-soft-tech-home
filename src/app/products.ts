@@ -54,7 +54,7 @@ export const products: readonly Product[] = [
       'A Windows desktop app that brings a software developer’s everyday tasks into one place. Search code across GitHub and Bitbucket, call and load test APIs, and estimate how much traffic a system can handle.',
     technologies: 'Angular and Electron',
     url: '/devflightdeck',
-    callToAction: 'See examples from DevFlightDeck',
+    callToAction: 'Try DevFlightDeck in your browser',
     image: {
       src: '/devflightdeck-logo-mark.webp',
       alt: 'DevFlightDeck logo with an aircraft cockpit',
@@ -69,7 +69,7 @@ export const products: readonly Product[] = [
       'A desktop app that gets a new Windows 11 PC ready for software development. It checks the PC, installs and configures the tools, then verifies the setup. Businesses can tailor it with their own branding, applications, and roles.',
     technologies: 'Angular, C#, and PowerShell',
     url: '/rigwrench',
-    callToAction: 'See examples from RigWrench',
+    callToAction: 'Click through RigWrench',
     image: {
       src: '/rigwrench-logo-mark.webp',
       alt: 'RigWrench logo with a wrench across a desktop monitor that shows a checklist',
