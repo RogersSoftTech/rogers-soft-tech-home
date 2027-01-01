@@ -53,6 +53,7 @@ rewrite in `public/staticwebapp.config.json`, and an entry in
 | Hero drawing | `src/app/drawing-sheet.ts` |
 | Titles, descriptions, canonical links, sharing tags | `src/app/app.routes.ts`, `page-metadata.ts`, `src/index.html` |
 | Consent and analytics | `src/app/analytics.ts`, `consent-banner.ts` |
+| Version in the footer and the "New version available" notice, which follow `docs/website-updates.md` in rogers-soft-tech-design | `tools/stamp-version.mjs`, `src/app/site-version.ts`, `update-notice.ts` |
 | Links to RunbookAtlas, with campaign tags | `src/app/atlas-link.ts` |
 
 ## Styling
