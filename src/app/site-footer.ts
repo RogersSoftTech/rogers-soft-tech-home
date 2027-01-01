@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AtlasLinks } from './atlas-link';
+import { SiteVersion } from './site-version';
 
 @Component({
   selector: 'app-site-footer',
@@ -12,6 +13,9 @@ import { AtlasLinks } from './atlas-link';
           <strong>Rogers Soft Tech</strong>
           <p>Software Engineering &amp; Education</p>
           <a href="mailto:support@rogers-soft-tech.com">support&#64;rogers-soft-tech.com</a>
+          @if (version.current(); as current) {
+            <p class="version">Version {{ current }}</p>
+          }
         </div>
         <nav aria-label="Footer">
           <ul>
@@ -54,6 +58,10 @@ import { AtlasLinks } from './atlas-link';
       margin: 4px 0 12px;
       color: var(--rst-muted);
     }
+    .version {
+      margin: 12px 0 0;
+      font-size: 14px;
+    }
     nav {
       display: flex;
       flex-wrap: wrap;
@@ -85,4 +93,5 @@ import { AtlasLinks } from './atlas-link';
 })
 export class SiteFooter {
   protected readonly atlas = inject(AtlasLinks);
+  protected readonly version = inject(SiteVersion);
 }
