@@ -36,13 +36,24 @@ export class DevFlightDeckPage {
     {
       name: 'Pro',
       price: '$39',
-      terms: 'One payment, with a year of updates. Teams of 3 or more: $29 a person.',
+      terms: 'One payment for one person, with a year of updates',
       features: [
         'Everything in Free',
         'Code search across GitHub and Bitbucket, with package versions',
         'API requests, access tokens, and load tests',
         'Repo Git Actions',
         'Server and admin account tools, with saved passwords',
+      ],
+    },
+    {
+      name: 'Business',
+      price: '$49 a year',
+      terms: 'For each person, from 3 people',
+      features: [
+        'Everything in Pro',
+        'One setup to share with the team: environments, servers, and repositories, never passwords',
+        'Every update while you subscribe',
+        'Support by email',
       ],
     },
   ];
