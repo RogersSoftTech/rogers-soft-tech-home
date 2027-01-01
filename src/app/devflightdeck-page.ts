@@ -14,12 +14,9 @@ import { ProductPlans, type Plan } from './product-plans';
 })
 export class DevFlightDeckPage {
   private readonly analytics = inject(Analytics);
-  /** The app's build publishes its newest installer under this fixed name. */
-  protected readonly downloadUrl =
-    'https://github.com/RogersSoftTech/downloads/releases/download/devflightdeck/DevFlightDeck-Setup.exe';
 
-  protected count(action: 'demo' | 'download'): void {
-    this.analytics.event('cta_click', { cta: `dev_tools_${action}`, location: 'intro' });
+  protected countDemo(): void {
+    this.analytics.event('cta_click', { cta: 'dev_tools_demo', location: 'intro' });
   }
 
   protected readonly plans: readonly Plan[] = [

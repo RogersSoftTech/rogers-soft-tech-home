@@ -10,7 +10,7 @@
       />
       <div>
         <h1 id="page-title">DevFlightDeck</h1>
-        <p class="status">In development. You can try it now.</p>
+        <p class="status">In development. It is not available to download yet.</p>
       </div>
     </div>
     <p class="lead">
@@ -19,17 +19,9 @@
       Settings.
     </p>
     <div class="actions">
-      <a class="button" href="/devflightdeck/demo/" (click)="count('demo')"
-        >Try it in your browser</a
-      >
-      <a class="button quiet" [href]="downloadUrl" (click)="count('download')"
-        >Download for Windows</a
-      >
+      <a class="button" href="/devflightdeck/demo/" (click)="countDemo()">Try it in your browser</a>
     </div>
-    <p class="note">
-      The demo is the real app with made-up data, and nothing runs on your PC. The download is an
-      early version. Windows may warn you about it, because it isn’t signed yet.
-    </p>
+    <p class="note">The demo is the real app with made-up data, and nothing runs on your PC.</p>
     <a class="shot" href="/devflightdeck-home.webp">
       <img
         src="/devflightdeck-home.webp"
@@ -67,10 +59,7 @@
 
   <section aria-labelledby="plans-title">
     <h2 id="plans-title">Planned prices</h2>
-    <p class="note">
-      DevFlightDeck isn’t on sale yet, and the early version is free to try. This is what we plan to
-      offer.
-    </p>
+    <p class="note">DevFlightDeck isn’t on sale yet. This is what we plan to offer.</p>
     <app-product-plans product="DevFlightDeck" id="dev_tools" [plans]="plans" />
   </section>
 
