@@ -216,7 +216,7 @@ describe('RigWrench guide', () => {
 
 describe('planned prices', () => {
   it.each([
-    ['/devflightdeck', 'DevFlightDeck', ['$0', '$39']],
+    ['/devflightdeck', 'DevFlightDeck', ['$0', '$39', '$49 a year']],
     ['/rigwrench', 'RigWrench', ['$0', '$29', '$249 a year']],
   ])('shows the plans at %s without selling them', async (path, name, prices) => {
     const harness = await RouterTestingHarness.create();
