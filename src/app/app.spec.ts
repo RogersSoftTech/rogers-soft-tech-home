@@ -161,7 +161,7 @@ describe('home page', () => {
 });
 
 describe('DevFlightDeck page', () => {
-  it('offers the demo and the download, and shows a picture of each main tool', async () => {
+  it('offers the demo but no download, and shows a picture of each main tool', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/devflightdeck', DevFlightDeckPage);
     const page = harness.routeNativeElement!;
@@ -170,10 +170,8 @@ describe('DevFlightDeck page', () => {
     const links = [...page.querySelectorAll<HTMLAnchorElement>('.actions a')].map(
       (link) => link.href,
     );
-    expect(links).toEqual([
-      `${location.origin}/devflightdeck/demo/`,
-      expect.stringMatching(/\/downloads\/.*\/DevFlightDeck-Setup\.exe$/),
-    ]);
+    expect(links).toEqual([`${location.origin}/devflightdeck/demo/`]);
+    expect(page.textContent).toContain('not available to download yet');
     const pictures = [...page.querySelectorAll<HTMLImageElement>('.example img')];
     expect(pictures).toHaveLength(6);
     expect(pictures.every((picture) => picture.alt && picture.height > 0)).toBe(true);

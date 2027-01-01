@@ -44,9 +44,16 @@ jobs:
         run: npm run build
 
       # Built and published by the dev-flight-deck repository, so it always matches the newest app.
+      # The downloads repository is private until the apps are on sale, so reading it needs a token.
       - name: Add the DevFlightDeck demo
+        env:
+          GH_TOKEN: ${{ secrets.DOWNLOADS_REPO_TOKEN }}
         run: |
-          curl -fsSL --retry 3 -o demo.zip https://github.com/RogersSoftTech/downloads/releases/download/devflightdeck/devflightdeck-demo.zip
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The DOWNLOADS_REPO_TOKEN secret is not available to this repository."
+            exit 1
+          fi
+          gh release download devflightdeck --repo RogersSoftTech/downloads --pattern devflightdeck-demo.zip --output demo.zip
           unzip -q demo.zip -d dist/rogers-soft-tech-home/browser/devflightdeck/demo
           test -f dist/rogers-soft-tech-home/browser/devflightdeck/demo/index.html
 

@@ -36,3 +36,17 @@ jobs:
             echo "::error::Pull requests must originate from a separate branch, not main or develop."
             exit 1
           fi
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      # The website can't deploy without the demo, so find out before the merge.
+      - name: Check that the DevFlightDeck demo can be downloaded
+        env:
+          GH_TOKEN: ${{ secrets.DOWNLOADS_REPO_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The DOWNLOADS_REPO_TOKEN secret is not available to this repository. Add this repository to the organization secret."
+            exit 1
+          fi
+          gh release download devflightdeck --repo RogersSoftTech/downloads --pattern devflightdeck-demo.zip --output demo.zip
