@@ -216,13 +216,13 @@ describe('RigWrench guide', () => {
 
 describe('planned prices', () => {
   it.each([
-    ['/devflightdeck', 'DevFlightDeck', '$39'],
-    ['/rigwrench', 'RigWrench', '$249 a year'],
-  ])('shows the plans at %s without selling them', async (path, name, price) => {
+    ['/devflightdeck', 'DevFlightDeck', ['$0', '$39']],
+    ['/rigwrench', 'RigWrench', ['$0', '$29', '$249 a year']],
+  ])('shows the plans at %s without selling them', async (path, name, prices) => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(path);
     const plans = harness.routeNativeElement!.querySelector('app-product-plans')!;
-    expect(texts(plans, '.price')).toEqual(['$0', price]);
+    expect(texts(plans, '.price')).toEqual(prices);
     expect(plans.textContent).toContain('Prices and plans may change');
     const mail = new URL(plans.querySelector<HTMLAnchorElement>('a.button')!.href);
     expect(mail.pathname).toBe('support@rogers-soft-tech.com');

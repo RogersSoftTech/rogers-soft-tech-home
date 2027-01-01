@@ -23,11 +23,21 @@ export class RigWrenchPage {
       ],
     },
     {
+      name: 'Personal',
+      price: '$29',
+      terms: 'One payment, with a year of updates. For up to 5 PCs you own.',
+      features: [
+        'Everything in Free',
+        'Your own setup, with any application from WinGet or the Microsoft Store',
+        'The same setup on each of your PCs, or again after a reset',
+      ],
+    },
+    {
       name: 'Business',
       price: '$249 a year',
       terms: 'For up to 25 PCs. Up to 100 PCs: $599 a year.',
       features: [
-        'Everything in Free',
+        'Everything in Personal',
         'Company packs with your branding, applications, and roles',
         'Silent installation on many PCs',
         'Support by email',
