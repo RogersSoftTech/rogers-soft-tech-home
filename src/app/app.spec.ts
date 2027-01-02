@@ -127,6 +127,7 @@ describe('home page', () => {
       ['HestiaLink', 'In Development', undefined],
       ['DevFlightDeck', 'In Development', `${location.origin}/devflightdeck`],
       ['RigWrench', 'Release Candidate', `${location.origin}/rigwrench`],
+      ['CareerVector', 'In Development', undefined],
       ['MassLottery', undefined, 'https://mass-lottery.rogers-soft-tech.com/'],
     ]);
     expect(page.querySelector('#labs .product-disclaimer')?.textContent).toContain(
