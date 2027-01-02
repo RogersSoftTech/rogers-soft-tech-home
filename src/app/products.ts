@@ -80,6 +80,19 @@ export const products: readonly Product[] = [
 /** Experiments and recreational projects. */
 export const labs: readonly Product[] = [
   {
+    id: 'career_vector',
+    name: 'CareerVector',
+    category: 'Job Search',
+    status: 'In Development',
+    description:
+      'A Windows desktop app for a job search. It finds openings at the employers you follow, shows how well each one matches your experience, and prepares a résumé for you to review. You decide what to send, and you send it yourself.',
+    technologies: 'Angular, C#, and SQLite',
+    image: {
+      src: '/careervector-badge.webp',
+      alt: 'CareerVector logo with a compass',
+    },
+  },
+  {
     id: 'mass_lottery',
     name: 'MassLottery',
     category: 'Recreational Application',
